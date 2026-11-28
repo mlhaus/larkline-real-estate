@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Larkline Real Estate · Chicago homes, one agent from start to closing</title>
+  <meta name="description" content="Larkline Real Estate is a small Chicago agency. One agent stays with you from the first coffee to the closing. Ask for a free valuation of your home.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Icon set, used with <svg class="icon"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 15h18M6 9V6.5h5V9"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3.5 12h17v2.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5zM6 12V5.5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h6V4M14 20v-6h6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.5h3l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+</svg>
+
+<a class="skip-link btn-solid" href="#main">Skip to content</a>
+
+<header class="site-header boxed-l pad-tb-16 flex-row flex-align-center flex-justify-between gap-24">
+  <a class="logo-link" href="index.html" aria-label="Larkline Real Estate, home">
+    <img class="logo" src="images/larkline-logo.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    Menu
+  </button>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul class="nav-list">
+      <li><a class="nav-link" href="#homes">Homes for sale</a></li>
+      <li><a class="nav-link" href="#neighborhoods">Neighborhoods</a></li>
+      <li><a class="nav-link" href="#team">Our agents</a></li>
+      <li><a class="nav-link" href="#journal">Journal</a></li>
+    </ul>
+    <a class="btn-solid" href="#valuation">Get a free valuation</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1. Hero -->
+  <section class="bg-light-1 boxed-l pad-tb-64 flex-column gap-40" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="flex-column gap-24 rise-1">
+        <p class="sub-title subtitle-on-light">A small real estate agency in Chicago</p>
+        <h1 id="hero-title" class="title-1 heading-on-light title-measure">Sell your home with an agent who knows your street</h1>
+      </div>
+      <div class="flex-column gap-24 rise-2">
+        <p class="body-l body-on-light">One agent stays with you from the first coffee to the closing. We take on fewer clients, so you are never passed around.</p>
+        <div class="flex-row flex-wrap flex-align-center gap-24">
+          <a class="btn-solid" href="#valuation">Get a free valuation</a>
+          <a class="text-link link-on-light arrow-link" href="#homes">Or browse homes for sale <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-media rounded-l rise-3">
+      <img class="cover-img" src="https://images.pexels.com/photos/25853884/pexels-photo-25853884.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1800" alt="Neighbors walking along a shaded sidewalk past brick apartment buildings in Chicago" fetchpriority="high">
+      <div class="hero-note rounded-m pad-16 flex-row flex-align-center gap-16 shadow-m">
+        <div class="avatar-stack" aria-hidden="true">
+          <img class="avatar" src="https://images.pexels.com/photos/32086368/pexels-photo-32086368.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+          <img class="avatar" src="https://images.pexels.com/photos/27086761/pexels-photo-27086761.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+          <img class="avatar" src="https://images.pexels.com/photos/7648230/pexels-photo-7648230.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+          <img class="avatar" src="https://images.pexels.com/photos/29052489/pexels-photo-29052489.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+        </div>
+        <p class="body-s body-on-light"><span class="strong heading-on-light">Four agents, twelve neighborhoods.</span> One of them already knows your block.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. How we work -->
+  <section class="bg-light-1 boxed-l pad-tb-80 flex-column gap-40" aria-labelledby="how-title">
+    <div class="split-intro reveal">
+      <p class="sub-title detail-on-light">How we work</p>
+      <h2 id="how-title" class="title-4 heading-on-light">We take on fewer clients so we can really guide them. You get one agent who knows the buildings, the blocks and the prices, and who picks up when you call.</h2>
+    </div>
+    <ul class="stats-grid list-plain gap-40 reveal">
+      <li class="stat">
+        <span class="stat-number title-2">9 <span>yrs</span></span>
+        <span class="body-m body-on-light">Selling Chicago homes since Claire Morgan started Larkline</span>
+      </li>
+      <li class="stat">
+        <span class="stat-number title-2">12</span>
+        <span class="body-m body-on-light">Neighborhoods, each covered by an agent who knows the streets</span>
+      </li>
+      <li class="stat">
+        <span class="stat-number title-2">1</span>
+        <span class="body-m body-on-light">Agent with you from the first conversation to the closing</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 3. Selling with us -->
+  <section class="bg-dark-1 boxed-l pad-tb-128 body-on-dark" aria-labelledby="sell-title">
+    <div class="sell-grid">
+      <div class="flex-column gap-40">
+        <div class="flex-column gap-20 reveal">
+          <p class="sub-title subtitle-on-dark">Selling with Larkline</p>
+          <h2 id="sell-title" class="title-2 heading-on-dark">Thinking of selling? Start with what your home is worth</h2>
+        </div>
+        <ol class="steps reveal">
+          <li class="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <div class="flex-column gap-4">
+              <h3 class="title-6 heading-on-dark">Tell us about your home</h3>
+              <p class="body-m">Two minutes online, or one call to the office. No obligation.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <div class="flex-column gap-4">
+              <h3 class="title-6 heading-on-dark">Meet the agent who covers your area</h3>
+              <p class="body-m">They visit your home, look around and ask what matters to you.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-number" aria-hidden="true">3</span>
+            <div class="flex-column gap-4">
+              <h3 class="title-6 heading-on-dark">Get a clear price and plan</h3>
+              <p class="body-m">A written valuation based on recent sales nearby, and an honest view on timing.</p>
+            </div>
+          </li>
+        </ol>
+        <a class="btn-solid-on-dark self-start" href="#valuation">Get a free valuation</a>
+      </div>
+
+      <div class="flex-column gap-24">
+        <!-- Example review for the prototype. Replace with a real client quote before launch. -->
+        <figure class="quote pad-32 flex-column gap-20 reveal">
+          <span class="quote-mark title-1" aria-hidden="true">“</span>
+          <blockquote class="title-5 heading-on-dark">Priya came for coffee before we had even decided to sell. After that, she was the one who called us after every viewing.</blockquote>
+          <figcaption class="flex-row flex-align-center gap-12">
+            <img class="avatar" src="https://images.pexels.com/photos/27086761/pexels-photo-27086761.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+            <span class="body-s detail-on-dark">Sold in Old Town with Priya</span>
+          </figcaption>
+        </figure>
+
+        <div class="flex-column gap-12 reveal">
+          <h3 class="sub-title use-body-font detail-on-dark">Recently sold and under contract</h3>
+          <ul class="sold-list flex-column gap-8">
+            <li class="sold-row">
+              <div class="sold-thumb"><img class="cover-img" src="https://images.pexels.com/photos/7587819/pexels-photo-7587819.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=200&amp;h=200" alt="Loft hallway with exposed brick" loading="lazy"></div>
+              <div class="flex-column"><span class="strong heading-on-dark">Timber Loft</span><span class="body-s detail-on-dark">Printers Row · 2 beds · Daniel Reyes</span></div>
+              <span class="badge-2">Sold</span>
+            </li>
+            <li class="sold-row">
+              <div class="sold-thumb"><img class="cover-img" src="https://images.pexels.com/photos/7214336/pexels-photo-7214336.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=200&amp;h=200" alt="Modern condo kitchen" loading="lazy"></div>
+              <div class="flex-column"><span class="strong heading-on-dark">Old Town Condo</span><span class="body-s detail-on-dark">Old Town · 2 beds · Priya Nair</span></div>
+              <span class="badge-2">Sold</span>
+            </li>
+            <li class="sold-row">
+              <div class="sold-thumb"><img class="cover-img" src="https://images.pexels.com/photos/7027764/pexels-photo-7027764.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=200&amp;h=200" alt="Living room with a fireplace" loading="lazy"></div>
+              <div class="flex-column"><span class="strong heading-on-dark">Park View Residence</span><span class="body-s detail-on-dark">Gold Coast · 2 beds · Priya Nair</span></div>
+              <span class="badge-4">Under contract</span>
+            </li>
+            <li class="sold-row">
+              <div class="sold-thumb"><img class="cover-img" src="https://images.pexels.com/photos/9551380/pexels-photo-9551380.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=200&amp;h=200" alt="High-rise apartment with large windows" loading="lazy"></div>
+              <div class="flex-column"><span class="strong heading-on-dark">Lakeshore East High-Rise</span><span class="body-s detail-on-dark">Lakeshore East · 1 bed · Marcus Bell</span></div>
+              <span class="badge-4">Under contract</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Homes for sale -->
+  <section id="homes" class="bg-light-1 boxed-m pad-tb-128 flex-column gap-40" aria-labelledby="homes-title">
+    <div class="section-head reveal">
+      <div class="flex-column gap-20">
+        <p class="sub-title subtitle-on-light">Homes for sale</p>
+        <h2 id="homes-title" class="title-2 heading-on-light">A few homes, each with one agent you can call</h2>
+      </div>
+      <p class="body-l body-on-light">We don't list hundreds of homes. Every listing below belongs to one of our agents, who has walked through it and knows the street.</p>
+    </div>
+
+    <div class="listing-stack">
+      <article class="listing-card zoom-parent">
+        <a class="listing-media zoom-img" href="property-lincoln-park-townhome.html" tabindex="-1" aria-hidden="true">
+          <img class="cover-img" src="https://images.pexels.com/photos/16638211/pexels-photo-16638211.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" loading="lazy">
+          <span class="badge-2">For sale</span>
+        </a>
+        <div class="pad-32 flex-column gap-20">
+          <div class="flex-column gap-8">
+            <p class="body-s detail-on-light flex-row flex-align-center gap-8"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-pin"/></svg>Lincoln Park · W Armitage Ave &amp; N Burling St</p>
+            <h3 class="title-4 heading-on-light"><a class="no-underline" href="property-lincoln-park-townhome.html">Lincoln Park Townhome</a></h3>
+          </div>
+          <p class="body-m body-on-light">A brick townhome on a leafy block off Armitage, a short walk from the Brown Line, the park and the lake.</p>
+          <ul class="facts-row body-s body-on-light">
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bed"/></svg>4 beds</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bath"/></svg>4 baths</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-area"/></svg>3,200 sq ft</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-home"/></svg>Townhome</li>
+          </ul>
+          <div class="listing-foot">
+            <div class="flex-row flex-align-center gap-12">
+              <img class="avatar" src="https://images.pexels.com/photos/29052489/pexels-photo-29052489.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+              <div class="flex-column"><span class="title-6 heading-on-light">$2,250,000</span><span class="body-s detail-on-light">with Sofia Lindqvist</span></div>
+            </div>
+            <a class="btn-outline" href="property-lincoln-park-townhome.html">View this home</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="listing-card zoom-parent">
+        <a class="listing-media zoom-img" href="property-lincoln-park-townhome.html" tabindex="-1" aria-hidden="true">
+          <img class="cover-img" src="https://images.pexels.com/photos/8092188/pexels-photo-8092188.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" loading="lazy">
+          <span class="badge-2">For sale</span>
+        </a>
+        <div class="pad-32 flex-column gap-20">
+          <div class="flex-column gap-8">
+            <p class="body-s detail-on-light flex-row flex-align-center gap-8"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-pin"/></svg>West Loop · N Green St &amp; W Fulton Market</p>
+            <h3 class="title-4 heading-on-light"><a class="no-underline" href="property-lincoln-park-townhome.html">Cobblestone Loft</a></h3>
+          </div>
+          <p class="body-m body-on-light">Exposed brick and tall windows in a converted warehouse, with Fulton Market's restaurants around the corner.</p>
+          <ul class="facts-row body-s body-on-light">
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bed"/></svg>3 beds</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bath"/></svg>2 baths</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-area"/></svg>2,100 sq ft</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-home"/></svg>Loft</li>
+          </ul>
+          <div class="listing-foot">
+            <div class="flex-row flex-align-center gap-12">
+              <img class="avatar" src="https://images.pexels.com/photos/32086368/pexels-photo-32086368.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+              <div class="flex-column"><span class="title-6 heading-on-light">$1,250,000</span><span class="body-s detail-on-light">with Daniel Reyes</span></div>
+            </div>
+            <a class="btn-outline" href="property-lincoln-park-townhome.html">View this home</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="listing-card zoom-parent">
+        <a class="listing-media zoom-img" href="property-lincoln-park-townhome.html" tabindex="-1" aria-hidden="true">
+          <img class="cover-img" src="https://images.pexels.com/photos/12918660/pexels-photo-12918660.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" loading="lazy">
+          <span class="badge-2">For sale</span>
+        </a>
+        <div class="pad-32 flex-column gap-20">
+          <div class="flex-column gap-8">
+            <p class="body-s detail-on-light flex-row flex-align-center gap-8"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-pin"/></svg>Lakeview · N Lake Shore Dr &amp; W Belmont Ave</p>
+            <h3 class="title-4 heading-on-light"><a class="no-underline" href="property-lincoln-park-townhome.html">Lakefront Classic</a></h3>
+          </div>
+          <p class="body-m body-on-light">A light-filled co-op near Belmont Harbor, with the lakefront path just across the drive.</p>
+          <ul class="facts-row body-s body-on-light">
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bed"/></svg>3 beds</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bath"/></svg>2 baths</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-area"/></svg>1,850 sq ft</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-home"/></svg>Co-op</li>
+          </ul>
+          <div class="listing-foot">
+            <div class="flex-row flex-align-center gap-12">
+              <img class="avatar" src="https://images.pexels.com/photos/27086761/pexels-photo-27086761.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+              <div class="flex-column"><span class="title-6 heading-on-light">$625,000</span><span class="body-s detail-on-light">with Priya Nair</span></div>
+            </div>
+            <a class="btn-outline" href="property-lincoln-park-townhome.html">View this home</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="listing-card zoom-parent">
+        <a class="listing-media zoom-img" href="property-lincoln-park-townhome.html" tabindex="-1" aria-hidden="true">
+          <img class="cover-img" src="https://images.pexels.com/photos/6890395/pexels-photo-6890395.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1100" alt="" loading="lazy">
+          <span class="badge-2">For sale</span>
+        </a>
+        <div class="pad-32 flex-column gap-20">
+          <div class="flex-column gap-8">
+            <p class="body-s detail-on-light flex-row flex-align-center gap-8"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-pin"/></svg>Streeterville · N McClurg Ct &amp; E Illinois St</p>
+            <h3 class="title-4 heading-on-light"><a class="no-underline" href="property-lincoln-park-townhome.html">Streeterville Sky Residence</a></h3>
+          </div>
+          <p class="body-m body-on-light">A bright two-bedroom condo, a short walk from the lake, Navy Pier and Michigan Avenue.</p>
+          <ul class="facts-row body-s body-on-light">
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bed"/></svg>2 beds</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-bath"/></svg>2 baths</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-area"/></svg>1,250 sq ft</li>
+            <li class="fact"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-home"/></svg>Condo</li>
+          </ul>
+          <div class="listing-foot">
+            <div class="flex-row flex-align-center gap-12">
+              <img class="avatar" src="https://images.pexels.com/photos/7648230/pexels-photo-7648230.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">
+              <div class="flex-column"><span class="title-6 heading-on-light">$750,000</span><span class="body-s detail-on-light">with Marcus Bell</span></div>
+            </div>
+            <a class="btn-outline" href="property-lincoln-park-townhome.html">View this home</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <a class="text-link link-on-light arrow-link self-start reveal" href="#homes">See all 8 homes for sale <svg class="icon arrow-icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </section>
+
+  <!-- 5. Neighborhoods -->
+  <section id="neighborhoods" class="bg-light-2 pad-tb-128 flex-column gap-40" aria-labelledby="hoods-title">
+    <div class="boxed-l section-head reveal">
+      <div class="flex-column gap-20">
+        <p class="sub-title subtitle-on-light">Neighborhoods</p>
+        <h2 id="hoods-title" class="title-2 heading-on-light">Not sure where to live? Start with the street</h2>
+      </div>
+      <div class="flex-column gap-24">
+        <p class="body-l body-on-light">Each agent covers three neighborhoods. Ask them what the blocks are really like on a Tuesday night or a Saturday morning.</p>
+        <div class="scroller-controls">
+          <button class="round-btn" type="button" data-scroll="prev" aria-controls="hood-track" aria-label="Previous neighborhoods"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+          <button class="round-btn" type="button" data-scroll="next" aria-controls="hood-track" aria-label="Next neighborhoods"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <ul class="scroller list-plain" id="hood-track">
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/34373692/pexels-photo-34373692.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Pedestrians on a Chicago street under the elevated train tracks" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">West Loop</h3></div>
+        </div>
+        <p class="body-m body-on-light">Warehouse lofts, Randolph Street restaurants and a short walk to the Loop.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Daniel Reyes</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/27276231/pexels-photo-27276231.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Ivy-covered brick house between apartment buildings in Chicago" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Lincoln Park</h3></div>
+        </div>
+        <p class="body-m body-on-light">Tree-lined side streets, with the zoo and the lakefront at the end of the walk.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Sofia Lindqvist</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/38849650/pexels-photo-38849650.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="People crossing a busy Chicago intersection lined with brick storefronts" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Lakeview</h3></div>
+        </div>
+        <p class="body-m body-on-light">Lively main streets, quiet vintage blocks and the L close to your door.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Priya Nair</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/26733629/pexels-photo-26733629.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Quiet Chicago street with mature trees and brick buildings" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Gold Coast</h3></div>
+        </div>
+        <p class="body-m body-on-light">Historic mansions, classic high-rises and Oak Street Beach a few minutes away.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Priya Nair</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/26733632/pexels-photo-26733632.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="People walking along the Lake Michigan shoreline in Chicago" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Streeterville</h3></div>
+        </div>
+        <p class="body-m body-on-light">High-rise living between Michigan Avenue and the lake.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Marcus Bell</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/2240572/pexels-photo-2240572.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Snowy Chicago residential street with parked cars and houses" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Bronzeville</h3></div>
+        </div>
+        <p class="body-m body-on-light">Greystones and deep history along King Drive, with more space for your money.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Marcus Bell</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/26733621/pexels-photo-26733621.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Sunny Chicago street corner with classic low-rise buildings" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Logan Square</h3></div>
+        </div>
+        <p class="body-m body-on-light">Wide boulevards, a Sunday farmers market and a strong neighborhood feel.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Sofia Lindqvist</a></p>
+      </li>
+      <li class="neighborhood-card flex-column gap-16 zoom-parent">
+        <div class="media-3x4 zoom-img">
+          <img class="cover-img" src="https://images.pexels.com/photos/25853877/pexels-photo-25853877.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Man crossing a Chicago street beside a classic brick apartment building" loading="lazy">
+          <div class="media-caption"><h3 class="title-5 heading-on-dark">Old Town</h3></div>
+        </div>
+        <p class="body-m body-on-light">Workers' cottages, quiet lanes and the comedy clubs of Wells Street.</p>
+        <p class="body-s detail-on-light">Ask <a class="text-link link-on-light" href="#team">Priya Nair</a></p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 6. Team -->
+  <section id="team" class="bg-light-1 boxed-l pad-tb-128 flex-column gap-40" aria-labelledby="team-title">
+    <div class="section-head reveal">
+      <div class="flex-column gap-20">
+        <p class="sub-title subtitle-on-light">Our agents</p>
+        <h2 id="team-title" class="title-2 heading-on-light">Four agents who answer their own phones</h2>
+      </div>
+      <p class="body-l body-on-light">Call or message the agent for your neighborhood directly. You'll talk to the person who will stay with you until the closing.</p>
+    </div>
+
+    <ul class="team-grid list-plain">
+      <li class="card pad-12 flex-column gap-20 zoom-parent reveal">
+        <div class="media-4x5 zoom-img"><img class="cover-img" src="https://images.pexels.com/photos/32086368/pexels-photo-32086368.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Portrait of Daniel Reyes" loading="lazy"></div>
+        <div class="pad-lr-8 flex-column gap-12">
+          <div class="flex-column gap-4">
+            <h3 class="title-5 heading-on-light">Daniel Reyes</h3>
+            <p class="body-s detail-on-light">Senior agent</p>
+          </div>
+          <ul class="tag-list"><li class="badge-1">West Loop</li><li class="badge-1">Printers Row</li><li class="badge-1">The Loop</li></ul>
+        </div>
+        <div class="contact-pair pad-lr-8 pad-tb-8">
+          <a class="btn-outline" href="tel:+13125550101" aria-label="Call Daniel Reyes at 312-555-0101"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+          <a class="btn-outline" href="https://wa.me/13125550111" aria-label="WhatsApp Daniel Reyes"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+        </div>
+      </li>
+      <li class="card pad-12 flex-column gap-20 zoom-parent reveal">
+        <div class="media-4x5 zoom-img"><img class="cover-img" src="https://images.pexels.com/photos/27086761/pexels-photo-27086761.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Portrait of Priya Nair" loading="lazy"></div>
+        <div class="pad-lr-8 flex-column gap-12">
+          <div class="flex-column gap-4">
+            <h3 class="title-5 heading-on-light">Priya Nair</h3>
+            <p class="body-s detail-on-light">Senior agent</p>
+          </div>
+          <ul class="tag-list"><li class="badge-1">Lakeview</li><li class="badge-1">Gold Coast</li><li class="badge-1">Old Town</li></ul>
+        </div>
+        <div class="contact-pair pad-lr-8 pad-tb-8">
+          <a class="btn-outline" href="tel:+13125550102" aria-label="Call Priya Nair at 312-555-0102"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+          <a class="btn-outline" href="https://wa.me/13125550112" aria-label="WhatsApp Priya Nair"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+        </div>
+      </li>
+      <li class="card pad-12 flex-column gap-20 zoom-parent reveal">
+        <div class="media-4x5 zoom-img"><img class="cover-img" src="https://images.pexels.com/photos/7648230/pexels-photo-7648230.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Portrait of Marcus Bell" loading="lazy"></div>
+        <div class="pad-lr-8 flex-column gap-12">
+          <div class="flex-column gap-4">
+            <h3 class="title-5 heading-on-light">Marcus Bell</h3>
+            <p class="body-s detail-on-light">Agent</p>
+          </div>
+          <ul class="tag-list"><li class="badge-1">Streeterville</li><li class="badge-1">Lakeshore East</li><li class="badge-1">Bronzeville</li></ul>
+        </div>
+        <div class="contact-pair pad-lr-8 pad-tb-8">
+          <a class="btn-outline" href="tel:+13125550103" aria-label="Call Marcus Bell at 312-555-0103"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+          <a class="btn-outline" href="https://wa.me/13125550113" aria-label="WhatsApp Marcus Bell"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+        </div>
+      </li>
+      <li class="card pad-12 flex-column gap-20 zoom-parent reveal">
+        <div class="media-4x5 zoom-img"><img class="cover-img" src="https://images.pexels.com/photos/29052489/pexels-photo-29052489.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Portrait of Sofia Lindqvist" loading="lazy"></div>
+        <div class="pad-lr-8 flex-column gap-12">
+          <div class="flex-column gap-4">
+            <h3 class="title-5 heading-on-light">Sofia Lindqvist</h3>
+            <p class="body-s detail-on-light">Agent</p>
+          </div>
+          <ul class="tag-list"><li class="badge-1">Lincoln Park</li><li class="badge-1">River North</li><li class="badge-1">Logan Square</li></ul>
+        </div>
+        <div class="contact-pair pad-lr-8 pad-tb-8">
+          <a class="btn-outline" href="tel:+13125550104" aria-label="Call Sofia Lindqvist at 312-555-0104"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+          <a class="btn-outline" href="https://wa.me/13125550114" aria-label="WhatsApp Sofia Lindqvist"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 7. Our office -->
+  <section class="bg-light-2 boxed-l pad-tb-128" aria-labelledby="office-title">
+    <div class="office-layout">
+      <figure class="office-photo rounded-l reveal">
+        <img class="cover-img" src="images/larkline-office.jpg" alt="The Larkline team at work in the office: agents at their desks, one on the phone, one reviewing listing photos at the round table" loading="lazy">
+      </figure>
+      <div class="office-card card pad-40 flex-column gap-24 shadow-m reveal">
+        <p class="sub-title subtitle-on-light">Why Larkline exists</p>
+        <h2 id="office-title" class="title-4 heading-on-light">I left a big firm because clients were passed around</h2>
+        <p class="body-m body-on-light">So nine years ago I started Larkline, small on purpose. We only sell homes, we don't do rentals, and every client works with one agent from the first conversation to the closing.</p>
+        <div class="flex-row flex-align-center gap-16">
+          <img class="avatar avatar-l" src="https://images.pexels.com/photos/4428045/pexels-photo-4428045.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=160&amp;h=160" alt="Portrait of Claire Morgan" loading="lazy">
+          <div class="flex-column">
+            <span class="strong heading-on-light">Claire Morgan</span>
+            <span class="body-s detail-on-light">Founder and managing director</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Journal -->
+  <section id="journal" class="bg-light-1 boxed-m pad-tb-128 flex-column gap-40" aria-labelledby="journal-title">
+    <div class="section-head reveal">
+      <div class="flex-column gap-20">
+        <p class="sub-title subtitle-on-light">Journal</p>
+        <h2 id="journal-title" class="title-2 heading-on-light">Notes from our neighborhoods</h2>
+      </div>
+      <p class="body-l body-on-light">Short guides from our agents, for when you are still deciding.</p>
+    </div>
+    <ul class="journal-list reveal">
+      <li>
+        <a class="journal-row" href="#journal">
+          <span class="sub-title detail-on-light">Buying</span>
+          <h3 class="title-5 heading-on-light">What to know before buying your first condo in Chicago</h3>
+          <svg class="icon arrow-icon icon-accent" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="journal-row" href="#journal">
+          <span class="sub-title detail-on-light">Selling</span>
+          <h3 class="title-5 heading-on-light">Five things that influence the value of your home</h3>
+          <svg class="icon arrow-icon icon-accent" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="journal-row" href="#journal">
+          <span class="sub-title detail-on-light">Neighborhoods</span>
+          <h3 class="title-5 heading-on-light">West Loop or Lincoln Park: how to choose your neighborhood</h3>
+          <svg class="icon arrow-icon icon-accent" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 9. Valuation -->
+  <section id="valuation" class="bg-light-1 boxed-l pad-tb-48" aria-labelledby="valuation-title">
+    <div class="valuation-panel bg-dark-1 rounded-l body-on-dark">
+      <div class="flex-column gap-32 reveal">
+        <div class="flex-column gap-20">
+          <p class="sub-title subtitle-on-dark">Free home valuation</p>
+          <h2 id="valuation-title" class="title-3 heading-on-dark">What is your home worth? Ask the agent who knows your street</h2>
+        </div>
+        <ul class="check-list body-m">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Free, with no obligation to sell</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A visit from the agent who covers your neighborhood</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A written valuation based on recent sales nearby</span></li>
+        </ul>
+        <p class="body-m">Rather talk first? Call the office at <a class="text-link link-on-dark" href="tel:+13125550100">312-555-0100</a>.</p>
+      </div>
+
+      <div class="form-card card flex-column gap-24 shadow-l">
+        <ol class="progress body-s strong" aria-label="Valuation steps">
+          <li class="progress-step is-active">Home</li>
+          <li class="progress-step">Details</li>
+          <li class="progress-step">Contact</li>
+        </ol>
+
+        <form id="valuation-form" class="flex-column gap-24" novalidate>
+          <fieldset class="form-step flex-column gap-20">
+            <legend class="title-5 use-heading-font heading-on-light pad-tb-8">Where is your home?</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label class="field-label" for="address">Street address</label>
+                <input class="input" id="address" name="address" type="text" autocomplete="street-address" required data-required="Please enter your street address." aria-describedby="address-error">
+                <p class="field-error" id="address-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="neighborhood">Neighborhood</label>
+                <select class="input" id="neighborhood" name="neighborhood" required data-required="Please choose a neighborhood." aria-describedby="neighborhood-error">
+                  <option value="">Choose one</option>
+                  <option>Bronzeville</option>
+                  <option>Gold Coast</option>
+                  <option>Lakeshore East</option>
+                  <option>Lakeview</option>
+                  <option>Lincoln Park</option>
+                  <option>Logan Square</option>
+                  <option>Old Town</option>
+                  <option>Printers Row</option>
+                  <option>River North</option>
+                  <option>Streeterville</option>
+                  <option>The Loop</option>
+                  <option>West Loop</option>
+                  <option value="Other">Somewhere else in Chicago</option>
+                </select>
+                <p class="field-error" id="neighborhood-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="type">Type of home</label>
+                <select class="input" id="type" name="type" required data-required="Please choose the type of home." aria-describedby="type-error">
+                  <option value="">Choose one</option>
+                  <option>Condo</option>
+                  <option>Loft</option>
+                  <option>Co-op</option>
+                  <option>Townhome</option>
+                  <option>Single-family</option>
+                  <option>Two-flat or multi-unit</option>
+                </select>
+                <p class="field-error" id="type-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <span class="body-s detail-on-light">Step 1 of 3</span>
+              <button class="btn-solid" type="button" data-next>Next: home details <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step flex-column gap-20" hidden>
+            <legend class="title-5 use-heading-font heading-on-light pad-tb-8">Tell us a little more</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="beds">Bedrooms</label>
+                <select class="input" id="beds" name="beds" required data-required="Please choose the number of bedrooms." aria-describedby="beds-error">
+                  <option value="">Choose one</option>
+                  <option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option>
+                </select>
+                <p class="field-error" id="beds-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="baths">Bathrooms</label>
+                <select class="input" id="baths" name="baths" required data-required="Please choose the number of bathrooms." aria-describedby="baths-error">
+                  <option value="">Choose one</option>
+                  <option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3 or more</option>
+                </select>
+                <p class="field-error" id="baths-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="size">Size in sq ft <span>(optional)</span></label>
+                <input class="input" id="size" name="size" type="number" min="100" step="10" inputmode="numeric" aria-describedby="size-error">
+                <p class="field-error" id="size-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="timing">When might you sell?</label>
+                <select class="input" id="timing" name="timing" required data-required="Please choose a timeframe." aria-describedby="timing-error">
+                  <option value="">Choose one</option>
+                  <option>In the next 3 months</option>
+                  <option>In 3 to 12 months</option>
+                  <option>Just curious for now</option>
+                </select>
+                <p class="field-error" id="timing-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-back" type="button" data-back>Back</button>
+              <button class="btn-solid" type="button" data-next>Next: your details <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step flex-column gap-20" hidden>
+            <legend class="title-5 use-heading-font heading-on-light pad-tb-8">How can your agent reach you?</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label class="field-label" for="name">Your name</label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" required data-required="Please enter your name." aria-describedby="name-error">
+                <p class="field-error" id="name-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required data-required="Please enter your email address." data-invalid="Please check your email address, for example name@example.com." aria-describedby="email-error">
+                <p class="field-error" id="email-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="phone">Phone <span>(optional)</span></label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+                <p class="field-error" id="phone-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="body-s detail-on-light">We only use your details to prepare your valuation. Read our <a class="text-link link-on-light" href="#">privacy policy</a>.</p>
+            <div class="form-actions">
+              <button class="btn-back" type="button" data-back>Back</button>
+              <button class="btn-solid" type="submit">Request my free valuation</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="form-confirm flex-column gap-20" id="valuation-confirm" tabindex="-1" hidden>
+          <span class="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h3 class="title-4 heading-on-light">Thank you, <span id="confirm-name"></span>. Your request is in.</h3>
+          <p class="body-m body-on-light" id="confirm-agent"></p>
+          <p class="body-m body-on-light">We have sent a copy of your request to your email. Want to talk sooner? Call the office at <a class="text-link link-on-light" href="tel:+13125550100">312-555-0100</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-light-2 boxed-l pad-tb-80 flex-column gap-40">
+  <div class="footer-grid">
+    <div class="flex-column gap-20">
+      <img class="logo self-start" src="images/larkline-logo.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
+      <p class="body-m body-on-light measure">A small Chicago real estate agency. One agent with you from the first coffee to the closing.</p>
+    </div>
+    <div class="flex-column gap-16">
+      <h2 class="sub-title use-body-font detail-on-light">Explore</h2>
+      <ul class="footer-links body-m body-on-light">
+        <li><a href="#homes">Homes for sale</a></li>
+        <li><a href="#neighborhoods">Neighborhoods</a></li>
+        <li><a href="#team">Our agents</a></li>
+        <li><a href="#journal">Journal</a></li>
+      </ul>
+    </div>
+    <div class="flex-column gap-16">
+      <h2 class="sub-title use-body-font detail-on-light">Visit us</h2>
+      <address class="body-m body-on-light">West Randolph Street<br>West Loop, Chicago, IL</address>
+      <p class="body-s detail-on-light">Monday to Friday<br>9:00 am to 6:00 pm</p>
+    </div>
+    <div class="flex-column gap-16">
+      <h2 class="sub-title use-body-font detail-on-light">Get in touch</h2>
+      <ul class="footer-links body-m body-on-light">
+        <li><a class="arrow-link" href="tel:+13125550100"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-phone"/></svg>312-555-0100</a></li>
+        <li><a class="arrow-link" href="mailto:hello@larkline.example"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-mail"/></svg>hello@larkline.example</a></li>
+        <li><a class="arrow-link" href="#valuation"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-home"/></svg>Free home valuation</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom body-s detail-on-light">
+    <p>© 2026 Larkline Real Estate. Sales only, no rentals.</p>
+    <p>Fictional company for a design exercise. People, listings and contact details are made up.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
