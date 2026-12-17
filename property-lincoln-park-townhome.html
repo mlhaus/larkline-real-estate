@@ -29,7 +29,10 @@
 
 <a class="skip-link btn-solid" href="#main">Skip to content</a>
 
-<header class="site-header boxed-l pad-tb-16 flex-row flex-align-center flex-justify-between gap-24">
+<!-- Page content. At the end of the page it lifts off and uncovers the footer behind it. -->
+<div class="curtain">
+
+<header class="site-header is-tinted boxed-l pad-tb-16 flex-row flex-align-center flex-justify-between gap-24">
   <a class="logo-link" href="index.html" aria-label="Larkline Real Estate, home">
     <img class="logo" src="images/larkline-logo.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
   </a>
@@ -99,7 +102,7 @@
     <div class="detail-layout">
       <div class="flex-column gap-40">
         <div class="flex-column gap-20 reveal">
-          <h2 id="about-title" class="title-4 heading-on-light">A brick townhome on one of Lincoln Park's quiet blocks</h2>
+          <h2 id="about-title" class="title-4 heading-on-light">A brick townhome on a quiet block</h2>
           <p class="body-l body-on-light">Set back from Armitage Avenue on a tree-lined stretch of Burling Street, this four-bedroom townhome gives you room for a family without leaving the city behind.</p>
           <p class="body-m body-on-light">Each of the four bedrooms has its own bathroom. The living spaces get light from both sides of the house, and the shops and restaurants of Armitage and Halsted are a few minutes on foot. Sofia can tell you more about the layout, the building and the block when you call.</p>
         </div>
@@ -157,7 +160,7 @@
       </figure>
       <div class="flex-column gap-24 reveal">
         <p class="sub-title subtitle-on-light">Living in Lincoln Park</p>
-        <h2 id="street-title" class="title-3 heading-on-light">Quiet side streets, with the park and the lake close by</h2>
+        <h2 id="street-title" class="title-3 heading-on-light">Quiet streets near the park</h2>
         <!-- Placeholder quote. Ask Sofia for her own words. -->
         <blockquote class="title-6 heading-on-light use-body-font">“Weekend mornings here mean coffee on Armitage, then a walk through the park to the lake. It's the neighborhood I recommend to families who still want to be close to everything.”</blockquote>
         <div class="flex-row flex-align-center gap-12">
@@ -217,42 +220,46 @@
 
 </main>
 
-<footer class="bg-light-2 boxed-l pad-tb-80 flex-column gap-40">
-  <div class="footer-grid">
-    <div class="flex-column gap-20">
-      <img class="logo self-start" src="images/larkline-logo.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
-      <p class="body-m body-on-light measure">A small Chicago real estate agency. One agent with you from the first coffee to the closing.</p>
+</div>
+
+<footer class="site-footer bg-dark-1 body-on-dark boxed-l pad-tb-80">
+  <div class="footer-inner flex-column gap-40">
+    <div class="footer-grid">
+      <div class="flex-column gap-20">
+        <img class="logo self-start" src="images/larkline-logo-light.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
+        <p class="body-m body-on-dark measure">A small Chicago real estate agency. One agent with you from the first coffee to the closing.</p>
+      </div>
+      <div class="flex-column gap-16">
+        <h2 class="sub-title use-body-font detail-on-dark">Explore</h2>
+        <ul class="footer-links body-m body-on-dark">
+          <li><a href="index.html#homes">Homes for sale</a></li>
+          <li><a href="index.html#neighborhoods">Neighborhoods</a></li>
+          <li><a href="index.html#team">Our agents</a></li>
+          <li><a href="index.html#journal">Journal</a></li>
+        </ul>
+      </div>
+      <div class="flex-column gap-16">
+        <h2 class="sub-title use-body-font detail-on-dark">Visit us</h2>
+        <address class="body-m body-on-dark">West Randolph Street<br>West Loop, Chicago, IL</address>
+        <p class="body-s detail-on-dark">Monday to Friday<br>9:00 am to 6:00 pm</p>
+      </div>
+      <div class="flex-column gap-16">
+        <h2 class="sub-title use-body-font detail-on-dark">Get in touch</h2>
+        <ul class="footer-links body-m body-on-dark">
+          <li><a class="arrow-link" href="tel:+13125550100"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-phone"/></svg>312-555-0100</a></li>
+          <li><a class="arrow-link" href="mailto:hello@larkline.example"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-mail"/></svg>hello@larkline.example</a></li>
+          <li><a class="arrow-link" href="index.html#valuation"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-home"/></svg>Free home valuation</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="flex-column gap-16">
-      <h2 class="sub-title use-body-font detail-on-light">Explore</h2>
-      <ul class="footer-links body-m body-on-light">
-        <li><a href="index.html#homes">Homes for sale</a></li>
-        <li><a href="index.html#neighborhoods">Neighborhoods</a></li>
-        <li><a href="index.html#team">Our agents</a></li>
-        <li><a href="index.html#journal">Journal</a></li>
-      </ul>
-    </div>
-    <div class="flex-column gap-16">
-      <h2 class="sub-title use-body-font detail-on-light">Visit us</h2>
-      <address class="body-m body-on-light">West Randolph Street<br>West Loop, Chicago, IL</address>
-      <p class="body-s detail-on-light">Monday to Friday<br>9:00 am to 6:00 pm</p>
-    </div>
-    <div class="flex-column gap-16">
-      <h2 class="sub-title use-body-font detail-on-light">Get in touch</h2>
-      <ul class="footer-links body-m body-on-light">
-        <li><a class="arrow-link" href="tel:+13125550100"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-phone"/></svg>312-555-0100</a></li>
-        <li><a class="arrow-link" href="mailto:hello@larkline.example"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-mail"/></svg>hello@larkline.example</a></li>
-        <li><a class="arrow-link" href="index.html#valuation"><svg class="icon icon-accent" aria-hidden="true"><use href="#i-home"/></svg>Free home valuation</a></li>
-      </ul>
+    <div class="footer-bottom body-s detail-on-dark">
+      <p>© 2026 Larkline Real Estate. Sales only, no rentals.</p>
+      <p>Fictional company for a design exercise. People, listings and contact details are made up.</p>
     </div>
   </div>
-  <div class="footer-bottom body-s detail-on-light">
-    <p>© 2026 Larkline Real Estate. Sales only, no rentals.</p>
-    <p>Fictional company for a design exercise. People, listings and contact details are made up.</p>
-  </div>
+  <div class="contact-bar-spacer" aria-hidden="true"></div>
 </footer>
 
-<div class="contact-bar-spacer" aria-hidden="true"></div>
 <div class="contact-bar" aria-label="Contact Sofia">
   <a class="btn-solid" href="tel:+13125550104"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Call Sofia</a>
   <a class="btn-outline" href="https://wa.me/13125550114"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>

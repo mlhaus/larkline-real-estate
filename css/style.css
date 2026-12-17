@@ -75,6 +75,7 @@
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --speed: 0.35s;
   --speed-slow: 0.9s;
+  --speed-header: 0.3s;
 
   /* Project measures */
   --line-width: 1px;
@@ -95,6 +96,9 @@
   --journal-label: 11rem;
   --agent-photo: 6rem;
   --blur: 12px;
+  --reveal-distance: 3.75rem; /* how far the footer content rises while it is uncovered (60px) */
+  --footer-height: 0px;       /* measured by main.js */
+  --reveal: 1;                /* 0 when the footer is covered, 1 when fully uncovered, set by main.js */
 }
 
 /* ---------- 2. Base tags ---------- */
@@ -359,19 +363,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .strong { font-weight: var(--strong-weight); }
 .icon { width: var(--icon-size); height: var(--icon-size); flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .icon-accent { color: var(--primary-brand-2); }
+.icon-accent-on-dark { color: var(--primary-brand-1); }
 .skip-link { position: absolute; left: var(--size-16); top: calc(var(--size-80) * -1); z-index: 100; }
 .skip-link:focus { top: var(--size-16); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Header */
+/* Header: a smart header. .is-tinted (always on, in the HTML) gives it a
+   solid background so content never shows through. .is-hidden is set by
+   main.js while scrolling down and slides it out of view.
+   The top offset makes room for the WordPress admin bar when there is one. */
 .site-header {
   position: sticky;
-  top: 0;
+  top: var(--wp-admin--admin-bar--height, 0px);
   z-index: 50;
-  background-color: var(--header-glass);
-  backdrop-filter: blur(var(--blur));
-  border-bottom: var(--line-width) solid var(--primary-light-3);
+  background-color: transparent;
+  border-bottom: var(--line-width) solid transparent;
+  transition: transform var(--speed-header) ease, background-color var(--speed-header) ease, border-color var(--speed-header) ease, box-shadow var(--speed-header) ease;
 }
+.site-header.is-tinted {
+  background-color: var(--primary-light-1);
+  border-bottom-color: var(--primary-light-3);
+  box-shadow: var(--shadow-s);
+}
+.site-header.is-hidden { transform: translateY(-100%); }
 .logo-link { display: block; flex-shrink: 0; }
 .logo { height: var(--logo-height); width: auto; }
 
@@ -465,7 +479,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
   border-top: var(--line-width) solid var(--primary-light-3);
 }
 .stat-number { font-family: var(--heading-font); color: var(--primary-dark-1); }
-.stat-number span { color: var(--primary-brand-2); }
+.stat-unit { color: var(--primary-brand-2); }
+/* Counted up by main.js. Equal-width digits keep the line from jumping while it counts. */
+.count-up { font-variant-numeric: tabular-nums; }
 
 /* Selling */
 .sell-grid {
@@ -703,6 +719,21 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .confirm-icon .icon { width: var(--size-32); height: var(--size-32); }
 
 /* Footer */
+/* Curtain footer. main.js adds .has-curtain to <html> only when the footer
+   fits on the screen below the header; otherwise the footer stays a normal
+   static footer at the end of the page. */
+.curtain { position: relative; z-index: 1; background-color: var(--primary-light-1); }
+.has-curtain .curtain {
+  margin-bottom: var(--footer-height);
+  border-bottom-left-radius: var(--radius-l);
+  border-bottom-right-radius: var(--radius-l);
+  box-shadow: var(--shadow-l);
+}
+.site-footer { position: relative; z-index: 0; }
+/* The footer is dark, like the Selling section: lighter focus ring and divider */
+.site-footer :focus-visible { outline-color: var(--primary-brand-1); }
+.has-curtain .site-footer { position: fixed; left: 0; right: 0; bottom: 0; }
+
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--size-40); }
 .footer-links { list-style: none; display: flex; flex-direction: column; gap: var(--size-8); }
 .footer-links a { text-decoration: none; }
@@ -713,7 +744,7 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   justify-content: space-between;
   gap: var(--size-16);
   padding-top: var(--size-24);
-  border-top: var(--line-width) solid var(--primary-light-3);
+  border-top: var(--line-width) solid var(--primary-dark-2);
 }
 
 /* Property page */
@@ -797,7 +828,18 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   }
 }
 
+/* Footer parallax: the content rises and fades in while the page lifts off.
+   Left out when the visitor prefers less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-curtain .footer-inner {
+    transform: translateY(calc((1 - var(--reveal)) * var(--reveal-distance)));
+    opacity: calc(0.3 + 0.7 * var(--reveal));
+    will-change: transform, opacity;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .site-header { transition: none; }
   *, *::before, *::after {
     animation: none !important;
     transition-duration: 0.01ms !important;

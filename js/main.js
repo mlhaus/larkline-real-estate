@@ -10,6 +10,7 @@
     var setOpen = function (open) {
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      if (open) toggle.closest('.site-header').classList.remove('is-hidden');
     };
     toggle.addEventListener('click', function () {
       setOpen(toggle.getAttribute('aria-expanded') !== 'true');
@@ -21,6 +22,124 @@
       if (e.key === 'Escape') setOpen(false);
     });
     window.matchMedia('(min-width: 901px)').addEventListener('change', function () { setOpen(false); });
+  }
+
+  /* Smart header: hidden while scrolling down, back as soon as the visitor
+     scrolls up. It always has its solid background (.is-tinted in the HTML). */
+  var siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    var HIDE_AFTER = 100;  /* never hide within the first 100px of the page */
+    var DOWN_TRAVEL = 10;  /* px of downward travel before it hides */
+    var prevY = window.scrollY;  /* position on the previous frame, for direction */
+    var turnY = prevY;           /* where the visitor last scrolled up, for travel */
+    var headerTicking = false;
+
+    var mustStay = function (y) {
+      return y <= HIDE_AFTER ||
+        (nav && nav.classList.contains('is-open')) ||
+        siteHeader.querySelector(':focus-visible') !== null;
+    };
+    var updateHeader = function () {
+      headerTicking = false;
+      var y = Math.max(0, window.scrollY);
+      var goingUp = y < prevY;
+      prevY = y;
+      if (mustStay(y) || goingUp) {
+        siteHeader.classList.remove('is-hidden');
+        turnY = y;
+      } else if (y - turnY > DOWN_TRAVEL) {
+        siteHeader.classList.add('is-hidden');
+      }
+    };
+    window.addEventListener('scroll', function () {
+      if (!headerTicking) { headerTicking = true; window.requestAnimationFrame(updateHeader); }
+    }, { passive: true });
+
+    /* Keyboard focus inside the header always brings it back */
+    siteHeader.addEventListener('focusin', function () {
+      siteHeader.classList.remove('is-hidden');
+    });
+    updateHeader();
+  }
+
+  /* Curtain footer: the page content lifts off and uncovers a fixed footer.
+     Only when the footer fits on the screen below the sticky header, so no
+     link can end up out of reach. Without JavaScript it stays static. */
+  var root = document.documentElement;
+  var footer = document.querySelector('.site-footer');
+  var header = document.querySelector('.site-header');
+  if (footer && 'ResizeObserver' in window) {
+    var footerHeight = 0;
+    var ticking = false;
+
+    var updateReveal = function () {
+      ticking = false;
+      if (!root.classList.contains('has-curtain')) return;
+      var start = root.scrollHeight - window.innerHeight - footerHeight;
+      /* The +1 absorbs sub-pixel scroll positions, so the end of the page reads as fully uncovered */
+      var reveal = Math.min(1, Math.max(0, (window.scrollY + 1 - start) / footerHeight));
+      if (footer.contains(document.activeElement)) reveal = 1;
+      root.style.setProperty('--reveal', reveal.toFixed(3));
+    };
+    var requestReveal = function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(updateReveal); }
+    };
+    var measure = function () {
+      footerHeight = footer.offsetHeight;
+      var room = window.innerHeight - (header ? header.offsetHeight : 0);
+      var fits = footerHeight > 0 && footerHeight <= room;
+      root.classList.toggle('has-curtain', fits);
+      root.style.setProperty('--footer-height', fits ? footerHeight + 'px' : '0px');
+      if (!fits) root.style.removeProperty('--reveal');
+      requestReveal();
+    };
+
+    new ResizeObserver(measure).observe(footer);
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    window.addEventListener('scroll', requestReveal, { passive: true });
+
+    /* Tabbing into the footer scrolls to the end, so the focused link is
+       never covered by the page content. */
+    footer.addEventListener('focusin', function () {
+      if (!root.classList.contains('has-curtain')) return;
+      window.scrollTo({ top: root.scrollHeight, behavior: 'instant' });
+      requestReveal();
+    });
+    footer.addEventListener('focusout', requestReveal);
+    measure();
+  }
+
+  /* Count-up numbers in the stats. The final numbers are in the HTML, so
+     they show as they are without JavaScript or with reduced motion.
+     Screen readers get the final number from a hidden copy. */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (counters.length && !calm && 'IntersectionObserver' in window) {
+    var COUNT_TIME = 1600; /* ms */
+    var countUp = function (el) {
+      var target = parseInt(el.dataset.count, 10);
+      var startTime = null;
+      var tick = function (now) {
+        if (startTime === null) startTime = now;
+        var t = Math.min(1, (now - startTime) / COUNT_TIME);
+        var eased = 1 - Math.pow(1 - t, 3); /* ease out: fast start, gentle landing */
+        el.textContent = String(Math.round(eased * target));
+        if (t < 1) window.requestAnimationFrame(tick);
+      };
+      window.requestAnimationFrame(tick);
+    };
+    var countObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        countObserver.unobserve(entry.target);
+        countUp(entry.target);
+      });
+    }, { threshold: 0.6, rootMargin: '0px 0px -10% 0px' });
+    counters.forEach(function (el) {
+      el.textContent = '0';
+      countObserver.observe(el);
+    });
   }
 
   /* Neighborhood scroller arrows */

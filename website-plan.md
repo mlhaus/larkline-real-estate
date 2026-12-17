@@ -33,7 +33,7 @@ Approved plan for Prototype v1. Client: Larkline Real Estate, a small sales-only
 ### Home
 
 1. **Header:** logo, Homes for sale, Neighborhoods, Our agents, Journal, and one "Get a free valuation" button. On mobile the button sits inside the menu.
-2. **Hero:** headline "Sell your home with an agent who knows your street", one valuation button, a quiet link for buyers, and a wide street-level Chicago photo with the four agents' faces.
+2. **Hero:** headline "Sell your home with an elite agent", one valuation button, a quiet link for buyers, and a wide street-level Chicago photo with the four agents' faces.
 3. **How we work:** one statement and three true numbers: 9 years, 12 neighborhoods, 1 agent per client.
 4. **Selling with us:** three valuation steps, a client review placeholder and recently sold or under-contract homes, next to the valuation button.
 5. **Homes for sale:** four listing cards that stack as you scroll, each with price, facts and the agent's face.
