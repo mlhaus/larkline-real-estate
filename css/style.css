@@ -95,6 +95,7 @@
   --thumb-size-s: 4rem;
   --journal-label: 11rem;
   --agent-photo: 6rem;
+  --list-photo: 20rem;
   --blur: 12px;
   --reveal-distance: 3.75rem; /* how far the footer content rises while it is uncovered (60px) */
   --footer-height: 0px;       /* measured by main.js */
@@ -738,6 +739,8 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .footer-links { list-style: none; display: flex; flex-direction: column; gap: var(--size-8); }
 .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
+.footer-legal { text-decoration: underline; text-underline-offset: 0.2em; margin-left: var(--size-8); }
+.footer-legal:hover { color: var(--primary-light-1); }
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -810,6 +813,102 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 }
 .contact-bar-spacer { display: none; height: var(--size-80); }
 
+/* Closing call to action, used at the end of most pages */
+.cta-band {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--size-40);
+  align-items: center;
+  padding: var(--size-64);
+}
+
+/* Search field with an icon inside */
+.search-field { position: relative; width: 100%; }
+.search-field .icon { position: absolute; left: var(--size-16); top: 50%; transform: translateY(-50%); color: var(--primary-dark-3); pointer-events: none; }
+.search-field .input { padding-left: calc(var(--size-16) + var(--icon-size) + var(--size-12)); }
+
+/* Homes archive: search, filters, grid and list views */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr) auto;
+  align-items: end;
+  gap: var(--size-16);
+}
+.filter-reset { min-height: var(--size-48); }
+.results-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--size-16); }
+.input-compact { width: auto; min-height: var(--size-40); padding: var(--size-8) var(--size-12); }
+.view-toggle {
+  display: inline-flex;
+  padding: var(--size-4);
+  background-color: var(--primary-light-1);
+  border: var(--line-width) solid var(--primary-light-3);
+  border-radius: var(--button-radius);
+}
+.view-toggle button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8);
+  padding: var(--size-8) var(--size-16);
+  font-size: var(--body-size-s);
+  font-weight: var(--strong-weight);
+  color: var(--primary-dark-2);
+  background-color: transparent;
+  border: 0;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease);
+}
+.view-toggle button:hover { color: var(--primary-dark-1); }
+.view-toggle button[aria-pressed="true"] { color: var(--primary-light-1); background-color: var(--primary-dark-1); }
+.homes-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--size-24); }
+.home-item > .home-card { height: 100%; }
+.home-card-body { flex-grow: 1; }
+.home-card-foot {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-12);
+  padding-top: var(--size-12);
+  border-top: var(--line-width) solid var(--primary-light-3);
+}
+.home-desc { display: none; }
+.homes-results.is-list { grid-template-columns: 1fr; }
+.homes-results.is-list .home-card { display: grid; grid-template-columns: var(--list-photo) 1fr; align-items: stretch; gap: var(--size-24); }
+.homes-results.is-list .home-desc { display: block; }
+
+/* Neighborhoods archive and agents */
+.hood-grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--size-24); row-gap: var(--size-48); }
+.hood-link { margin-top: auto; text-decoration: none; }
+.agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--size-24); }
+.agent-actions .btn-solid { padding-left: var(--size-12); padding-right: var(--size-12); }
+.agent-profile { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--size-64); align-items: start; }
+
+/* Journal */
+.search-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--size-16); }
+.search-bar .search-field { max-width: var(--text-measure); }
+.post-list { border-bottom: var(--line-width) solid var(--primary-light-3); }
+.post-row {
+  display: grid;
+  grid-template-columns: var(--journal-label) 1fr auto;
+  align-items: start;
+  gap: var(--size-24);
+  padding: var(--size-32) var(--size-0);
+  border-top: var(--line-width) solid var(--primary-light-3);
+}
+.post-link:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
+/* Article and long text */
+.media-16x9 { aspect-ratio: 16 / 9; border-radius: var(--radius-l); overflow: hidden; }
+.prose { display: flex; flex-direction: column; gap: var(--size-20); font-size: var(--body-size-l); line-height: 170%; color: var(--primary-dark-2); }
+.prose h2 { margin-top: var(--size-24); font-size: var(--title-size-5); line-height: 130%; }
+.prose ul { display: flex; flex-direction: column; gap: var(--size-8); padding-left: var(--size-24); }
+.prose a { font-weight: var(--strong-weight); color: var(--primary-brand-2); text-underline-offset: 0.2em; }
+.prose a:hover { color: var(--primary-dark-1); }
+.prose-lead { font-size: var(--title-size-6); line-height: 150%; color: var(--primary-dark-1); }
+.author-box { display: grid; grid-template-columns: auto 1fr; gap: var(--size-20); align-items: center; }
+
 /* ---------- Motion ---------- */
 @keyframes hero-settle { from { transform: scale(1.06); } to { transform: scale(1); } }
 @keyframes rise { from { opacity: 0; transform: translateY(var(--size-24)); } to { opacity: 1; transform: none; } }
@@ -848,13 +947,9 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
-  .team-grid { grid-template-columns: repeat(2, 1fr); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
-  .sell-grid, .valuation-panel { gap: var(--size-48); }
-}
-
-@media (max-width: 900px) {
+/* The five-link menu needs about 1080px, so the menu button takes over below 1100px */
+@media (max-width: 1100px) {
+  .agents-grid { grid-template-columns: repeat(2, 1fr); }
   .menu-toggle { display: inline-flex; }
   .main-nav {
     position: absolute;
@@ -877,7 +972,19 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   .nav-list { flex-direction: column; gap: var(--size-4); }
   .nav-link { display: block; padding: var(--size-12) var(--size-0); font-size: var(--body-size-l); border-bottom: var(--line-width) solid var(--primary-light-3); }
   .nav-link::after { display: none; }
+}
 
+@media (max-width: 1080px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .hood-grid { grid-template-columns: repeat(3, 1fr); }
+  .filter-bar { grid-template-columns: repeat(4, 1fr); }
+  .filter-search { grid-column: 1 / -1; }
+  .filter-reset { grid-column: 1 / -1; justify-self: start; min-height: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .sell-grid, .valuation-panel { gap: var(--size-48); }
+}
+
+@media (max-width: 900px) {
   .hero-grid, .split-intro, .sell-grid, .section-head, .valuation-panel, .detail-layout, .street-layout, .property-head { grid-template-columns: 1fr; }
   .hero-grid { gap: var(--size-24); }
   .split-intro, .section-head { gap: var(--size-20); }
@@ -895,6 +1002,13 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   .valuation-panel { padding: var(--size-48) var(--size-16) var(--size-16); }
   .form-card { padding: var(--size-20); }
   .contact-bar-spacer { display: block; }
+  .cta-band, .agent-profile { grid-template-columns: 1fr; }
+  .cta-band { gap: var(--size-24); padding: var(--size-40); }
+  .homes-results, .hood-grid { grid-template-columns: repeat(2, 1fr); }
+  .homes-results.is-list .home-card { grid-template-columns: 1fr 1.2fr; }
+  .post-row { grid-template-columns: 1fr; gap: var(--size-12); }
+  .post-row .post-more { justify-self: start; }
+  .agent-profile .media-4x5 { aspect-ratio: 4 / 3; }
 }
 
 @media (max-width: 640px) {
@@ -917,6 +1031,11 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   .facts-table { grid-template-columns: 1fr; }
   .breadcrumb li[aria-current] { display: none; }
   .card-grid-3 { grid-template-columns: 1fr; }
+  .homes-results, .hood-grid, .agents-grid { grid-template-columns: 1fr; }
+  .homes-results.is-list .home-card { grid-template-columns: 1fr; gap: var(--size-16); }
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+  .cta-band { padding: var(--size-32) var(--size-24); }
+  .author-box { grid-template-columns: 1fr; }
   .sold-row { grid-template-columns: var(--thumb-size-s) 1fr; }
   .sold-row .badge-2, .sold-row .badge-4 { grid-column: 2; justify-self: start; }
 }

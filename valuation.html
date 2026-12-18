@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free home valuation · Larkline Real Estate</title>
+  <meta name="description" content="Ask for a free valuation of your Chicago home. The Larkline agent who covers your neighborhood visits your home and gives you a written price.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Icon set, used with <svg class="icon"><use href="#i-name"/></svg> -->
+<svg width="0" height="0" class="visually-hidden" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8M3 15h18M6 9V6.5h5V9"/></symbol>
+  <symbol id="i-bath" viewBox="0 0 24 24"><path d="M3.5 12h17v2.5a4.5 4.5 0 0 1-4.5 4.5H8a4.5 4.5 0 0 1-4.5-4.5zM6 12V5.5a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+  <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 10h6V4M14 20v-6h6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.5h3l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5h5v5H4zM4 14h5v5H4zM12 7h8M12 16h8"/></symbol>
+</svg>
+
+<a class="skip-link btn-solid" href="#main">Skip to content</a>
+
+<!-- Page content. At the end of the page it lifts off and uncovers the footer behind it. -->
+<div class="curtain">
+
+<header class="site-header is-tinted boxed-l pad-tb-16 flex-row flex-align-center flex-justify-between gap-24">
+  <a class="logo-link" href="index.html" aria-label="Larkline Real Estate, home">
+    <img class="logo" src="images/larkline-logo.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+    <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    Menu
+  </button>
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul class="nav-list">
+      <li><a class="nav-link" href="homes.html">Homes for sale</a></li>
+      <li><a class="nav-link" href="neighborhoods.html">Neighborhoods</a></li>
+      <li><a class="nav-link" href="agents.html">Our agents</a></li>
+      <li><a class="nav-link" href="journal.html">Journal</a></li>
+      <li><a class="nav-link" href="about.html">About</a></li>
+    </ul>
+    <a class="btn-solid" href="valuation.html">Get a free valuation</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section id="valuation" class="bg-light-1 boxed-l pad-tb-48 flex-column gap-32" aria-labelledby="valuation-title">
+    <nav class="breadcrumb body-s detail-on-light" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li aria-current="page">Free home valuation</li>
+      </ol>
+    </nav>
+    <div class="valuation-panel bg-dark-1 rounded-l body-on-dark">
+      <div class="flex-column gap-32 rise-1">
+        <div class="flex-column gap-20">
+          <p class="sub-title subtitle-on-dark">Free home valuation</p>
+          <h1 id="valuation-title" class="title-2 heading-on-dark">What is your home worth?</h1>
+        </div>
+        <ul class="check-list body-m">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Free, with no obligation to sell</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A visit from the agent who covers your neighborhood</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>A written valuation based on recent sales nearby</span></li>
+        </ul>
+        <p class="body-m">Rather talk first? Call the office at <a class="text-link link-on-dark" href="tel:+13125550100">312-555-0100</a>.</p>
+      </div>
+
+      <div class="form-card card flex-column gap-24 shadow-l rise-2">
+        <ol class="progress body-s strong" aria-label="Valuation steps">
+          <li class="progress-step is-active">Home</li>
+          <li class="progress-step">Details</li>
+          <li class="progress-step">Contact</li>
+        </ol>
+
+        <form id="valuation-form" class="flex-column gap-24" novalidate>
+          <fieldset class="form-step flex-column gap-20">
+            <legend class="title-5 use-heading-font heading-on-light pad-tb-8">Where is your home?</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label class="field-label" for="address">Street address</label>
+                <input class="input" id="address" name="address" type="text" autocomplete="street-address" required data-required="Please enter your street address." aria-describedby="address-error">
+                <p class="field-error" id="address-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="neighborhood">Neighborhood</label>
+                <select class="input" id="neighborhood" name="neighborhood" required data-required="Please choose a neighborhood." aria-describedby="neighborhood-error">
+                  <option value="">Choose one</option>
+                  <option>Bronzeville</option>
+                  <option>Gold Coast</option>
+                  <option>Lakeshore East</option>
+                  <option>Lakeview</option>
+                  <option>Lincoln Park</option>
+                  <option>Logan Square</option>
+                  <option>Old Town</option>
+                  <option>Printers Row</option>
+                  <option>River North</option>
+                  <option>Streeterville</option>
+                  <option>The Loop</option>
+                  <option>West Loop</option>
+                  <option value="Other">Somewhere else in Chicago</option>
+                </select>
+                <p class="field-error" id="neighborhood-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="type">Type of home</label>
+                <select class="input" id="type" name="type" required data-required="Please choose the type of home." aria-describedby="type-error">
+                  <option value="">Choose one</option>
+                  <option>Condo</option>
+                  <option>Loft</option>
+                  <option>Co-op</option>
+                  <option>Townhome</option>
+                  <option>Single-family</option>
+                  <option>Two-flat or multi-unit</option>
+                </select>
+                <p class="field-error" id="type-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <span class="body-s detail-on-light">Step 1 of 3</span>
+              <button class="btn-solid" type="button" data-next>Next: home details <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step flex-column gap-20" hidden>
+            <legend class="title-5 use-heading-font heading-on-light pad-tb-8">Tell us a little more</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label class="field-label" for="beds">Bedrooms</label>
+                <select class="input" id="beds" name="beds" required data-required="Please choose the number of bedrooms." aria-describedby="beds-error">
+                  <option value="">Choose one</option>
+                  <option>Studio</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option>
+                </select>
+                <p class="field-error" id="beds-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="baths">Bathrooms</label>
+                <select class="input" id="baths" name="baths" required data-required="Please choose the number of bathrooms." aria-describedby="baths-error">
+                  <option value="">Choose one</option>
+                  <option>1</option><option>1.5</option><option>2</option><option>2.5</option><option>3 or more</option>
+                </select>
+                <p class="field-error" id="baths-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="size">Size in sq ft <span>(optional)</span></label>
+                <input class="input" id="size" name="size" type="number" min="100" step="10" inputmode="numeric" aria-describedby="size-error">
+                <p class="field-error" id="size-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="timing">When might you sell?</label>
+                <select class="input" id="timing" name="timing" required data-required="Please choose a timeframe." aria-describedby="timing-error">
+                  <option value="">Choose one</option>
+                  <option>In the next 3 months</option>
+                  <option>In 3 to 12 months</option>
+                  <option>Just curious for now</option>
+                </select>
+                <p class="field-error" id="timing-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn-back" type="button" data-back>Back</button>
+              <button class="btn-solid" type="button" data-next>Next: your details <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step flex-column gap-20" hidden>
+            <legend class="title-5 use-heading-font heading-on-light pad-tb-8">How can your agent reach you?</legend>
+            <div class="field-grid">
+              <div class="field field-full">
+                <label class="field-label" for="name">Your name</label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" required data-required="Please enter your name." aria-describedby="name-error">
+                <p class="field-error" id="name-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required data-required="Please enter your email address." data-invalid="Please check your email address, for example name@example.com." aria-describedby="email-error">
+                <p class="field-error" id="email-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field-label" for="phone">Phone <span>(optional)</span></label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+                <p class="field-error" id="phone-error" aria-live="polite"></p>
+              </div>
+            </div>
+            <p class="body-s detail-on-light">We only use your details to prepare your valuation. Read our <a class="text-link link-on-light" href="privacy.html">privacy policy</a>.</p>
+            <div class="form-actions">
+              <button class="btn-back" type="button" data-back>Back</button>
+              <button class="btn-solid" type="submit">Request my free valuation</button>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="form-confirm flex-column gap-20" id="valuation-confirm" tabindex="-1" hidden>
+          <span class="confirm-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
+          <h2 class="title-4 heading-on-light">Thank you, <span id="confirm-name"></span>. Your request is in.</h2>
+          <p class="body-m body-on-light" id="confirm-agent"></p>
+          <p class="body-m body-on-light">We have sent a copy of your request to your email. Want to talk sooner? Call the office at <a class="text-link link-on-light" href="tel:+13125550100">312-555-0100</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-light-1 boxed-l pad-tb-96 flex-column gap-40" aria-labelledby="next-title">
+    <div class="flex-column gap-20 reveal">
+      <p class="sub-title subtitle-on-light">What happens next</p>
+      <h2 id="next-title" class="title-3 heading-on-light">Three steps, no obligation</h2>
+    </div>
+    <ol class="card-grid-3 list-plain">
+      <li class="card pad-32 flex-column gap-16 reveal">
+        <span class="step-number" aria-hidden="true">1</span>
+        <h3 class="title-5 heading-on-light">We call you within one working day</h3>
+        <p class="body-m body-on-light">The agent who covers your neighborhood calls to say hello and plan a visit at a time that suits you.</p>
+      </li>
+      <li class="card pad-32 flex-column gap-16 reveal">
+        <span class="step-number" aria-hidden="true">2</span>
+        <h3 class="title-5 heading-on-light">Your agent visits your home</h3>
+        <p class="body-m body-on-light">They look around, ask what matters to you and answer your questions about selling.</p>
+      </li>
+      <li class="card pad-32 flex-column gap-16 reveal">
+        <span class="step-number" aria-hidden="true">3</span>
+        <h3 class="title-5 heading-on-light">You get a written valuation</h3>
+        <p class="body-m body-on-light">A clear price based on recent sales nearby, with an honest view on timing. What you do next is up to you.</p>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+</div>
+
+<footer class="site-footer bg-dark-1 body-on-dark boxed-l pad-tb-80">
+  <div class="footer-inner flex-column gap-40">
+    <div class="footer-grid">
+      <div class="flex-column gap-20">
+        <img class="logo self-start" src="images/larkline-logo-light.svg" alt="Larkline Real Estate Chicago" width="200" height="38">
+        <p class="body-m body-on-dark measure">A small Chicago real estate agency. One agent with you from the first coffee to the closing.</p>
+      </div>
+      <div class="flex-column gap-16">
+        <h2 class="sub-title use-body-font detail-on-dark">Explore</h2>
+        <ul class="footer-links body-m body-on-dark">
+          <li><a href="homes.html">Homes for sale</a></li>
+          <li><a href="neighborhoods.html">Neighborhoods</a></li>
+          <li><a href="agents.html">Our agents</a></li>
+          <li><a href="journal.html">Journal</a></li>
+          <li><a href="about.html">About Larkline</a></li>
+        </ul>
+      </div>
+      <div class="flex-column gap-16">
+        <h2 class="sub-title use-body-font detail-on-dark">Visit us</h2>
+        <address class="body-m body-on-dark">West Randolph Street<br>West Loop, Chicago, IL</address>
+        <p class="body-s detail-on-dark">Monday to Friday<br>9:00 am to 6:00 pm</p>
+      </div>
+      <div class="flex-column gap-16">
+        <h2 class="sub-title use-body-font detail-on-dark">Get in touch</h2>
+        <ul class="footer-links body-m body-on-dark">
+          <li><a class="arrow-link" href="tel:+13125550100"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-phone"/></svg>312-555-0100</a></li>
+          <li><a class="arrow-link" href="mailto:hello@larkline.example"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-mail"/></svg>hello@larkline.example</a></li>
+          <li><a class="arrow-link" href="valuation.html"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-home"/></svg>Free home valuation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom body-s detail-on-dark">
+      <p>© 2026 Larkline Real Estate. Sales only, no rentals. <a class="footer-legal" href="privacy.html">Privacy policy</a></p>
+      <p>Fictional company for a design exercise. People, listings and contact details are made up.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

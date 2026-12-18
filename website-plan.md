@@ -16,15 +16,23 @@ Approved plan for Prototype v1. Client: Larkline Real Estate, a small sales-only
 
 ## 2. Sitemap
 
-| Page | Type | Why | Status |
+| Page | File | Type | Status |
 |---|---|---|---|
-| Home | Page | One scrolling page covers selling, homes, neighborhoods, team, articles and contact | Built |
-| Property | Template | One design for every listing, each linked to one agent | Built (Lincoln Park Townhome) |
-| All homes | Archive | Lets buyers browse all listings, filtered by neighborhood, type and agent | Later |
-| Articles + article | Archive + template | Holds the three existing articles and future ones | Later |
-| Privacy policy | Page | Needed because the valuation form collects personal details | Later |
+| Home | index.html | Page | Built |
+| Homes for sale | homes.html | Archive with search, filters, sorting and grid or list view | Built |
+| Property | property-single.html | Template (filled with Lincoln Park Townhome) | Built |
+| Neighborhoods | neighborhoods.html | Archive of the 12 neighborhoods, each linking to its filtered homes | Built |
+| Our agents | agents.html | Archive of the 4 agents | Built |
+| Agent | agent-single.html | Template (filled with Sofia Lindqvist) | Built |
+| About | about.html | Page: Claire's story, the office photo and how we work | Built |
+| Journal | journal.html | Archive of all posts, newest first, with search | Built |
+| Article | article-single.html | Template (filled with the first-condo guide) | Built |
+| Free home valuation | valuation.html | Page with the three-step form | Built |
+| Privacy policy | privacy.html | Page: form data, cookies and analytics | Built |
 
-- The team is a section on the home page instead of a separate page, to keep the site to fewer pages.
+- Filtered homes use the address, for example `homes.html?area=Lincoln%20Park`, so neighborhood links and shared links open the right list.
+- Every property, agent and article link points to its one template page for now.
+- The home page keeps a short version of each section and links to the full page. The team grid, the office story and the valuation form moved to their own pages.
 - The valuation confirmation appears in place of the form, not on a separate page.
 - **Back office, for later:** agents edit only their own listings, and the office sees every valuation request with its follow-up status so none get lost.
 
@@ -66,4 +74,5 @@ Approved plan for Prototype v1. Client: Larkline Real Estate, a small sales-only
 - Agent and Claire portraits are stock photos.
 - The client review in "Selling with us" and Sofia's quote on the property page are example copy.
 - Listing descriptions are short placeholders written from the brief's facts.
+- Claire's family and pets, the agent bios, the journal posts and the privacy policy are fictional example copy. Have the privacy policy reviewed and confirm the analytics tool before launch.
 - The office photo still shows a New York street outside the windows.

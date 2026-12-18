@@ -1,8 +1,19 @@
 /* Larkline Real Estate · Prototype v1
-   Small helpers: mobile menu, neighborhood scroller arrows and the
-   three-step valuation form. Nothing is sent anywhere in this prototype. */
+   Small helpers: mobile menu, smart header, curtain footer, count-up numbers,
+   scroller arrows, homes filters, journal search and the three-step
+   valuation form. Nothing is sent anywhere in this prototype. */
 
 (function () {
+  var slice = function (list) { return Array.prototype.slice.call(list); };
+
+  /* Which agent covers which neighborhood */
+  var areaAgents = {
+    'West Loop': 'Daniel Reyes', 'Printers Row': 'Daniel Reyes', 'The Loop': 'Daniel Reyes',
+    'Lakeview': 'Priya Nair', 'Gold Coast': 'Priya Nair', 'Old Town': 'Priya Nair',
+    'Streeterville': 'Marcus Bell', 'Lakeshore East': 'Marcus Bell', 'Bronzeville': 'Marcus Bell',
+    'Lincoln Park': 'Sofia Lindqvist', 'River North': 'Sofia Lindqvist', 'Logan Square': 'Sofia Lindqvist'
+  };
+
   /* Mobile menu */
   var toggle = document.querySelector('.menu-toggle');
   var nav = document.getElementById('main-nav');
@@ -21,7 +32,7 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') setOpen(false);
     });
-    window.matchMedia('(min-width: 901px)').addEventListener('change', function () { setOpen(false); });
+    window.matchMedia('(min-width: 1101px)').addEventListener('change', function () { setOpen(false); });
   }
 
   /* Smart header: hidden while scrolling down, back as soon as the visitor
@@ -153,6 +164,97 @@
     });
   });
 
+  /* Homes archive: search, filters, sorting and grid or list view.
+     Filters can be set from the address, for example homes.html?area=Lincoln%20Park */
+  var homesForm = document.getElementById('homes-filter');
+  if (homesForm) {
+    var homesList = document.getElementById('homes-list');
+    var homeItems = slice(homesList.children);
+    var homesCount = document.getElementById('homes-count');
+    var homesEmpty = document.getElementById('homes-empty');
+    var homesEmptyText = document.getElementById('homes-empty-text');
+    var fields = homesForm.elements;
+    var filterNames = ['q', 'area', 'type', 'beds', 'price'];
+
+    var params = new URLSearchParams(window.location.search);
+    filterNames.concat('sort').forEach(function (name) {
+      if (params.has(name) && fields[name]) fields[name].value = params.get(name);
+    });
+
+    var applyFilters = function () {
+      var q = fields.q.value.trim().toLowerCase();
+      var area = fields.area.value;
+      var shown = homeItems.filter(function (item) {
+        var d = item.dataset;
+        var match = (!q || d.search.indexOf(q) > -1) &&
+          (!area || d.area === area) &&
+          (!fields.type.value || d.type === fields.type.value) &&
+          (!fields.beds.value || Number(d.beds) >= Number(fields.beds.value)) &&
+          (!fields.price.value || Number(d.price) <= Number(fields.price.value));
+        item.hidden = !match;
+        return match;
+      });
+
+      var sort = fields.sort.value;
+      homeItems.slice().sort(function (a, b) {
+        if (sort === 'price-asc') return a.dataset.price - b.dataset.price;
+        if (sort === 'price-desc') return b.dataset.price - a.dataset.price;
+        return a.dataset.listed < b.dataset.listed ? 1 : -1;
+      }).forEach(function (item) { homesList.appendChild(item); });
+
+      homesCount.textContent = shown.length === 1 ? '1 home for sale' : shown.length + ' homes for sale';
+      homesEmpty.hidden = shown.length > 0;
+      if (!shown.length) {
+        homesEmptyText.textContent = area && areaAgents[area]
+          ? 'There are no homes for sale in ' + area + ' that match right now. ' + areaAgents[area] + ' covers ' + area + ' and often hears about homes before they are listed.'
+          : 'Try fewer filters, or ask the agent for your neighborhood about homes coming up soon.';
+      }
+
+      /* Keep the address in step, so a filtered list can be shared */
+      var out = new URLSearchParams();
+      filterNames.forEach(function (name) { if (fields[name].value) out.set(name, fields[name].value); });
+      if (sort !== 'newest') out.set('sort', sort);
+      var query = out.toString();
+      window.history.replaceState(null, '', query ? '?' + query : window.location.pathname);
+    };
+
+    homesForm.addEventListener('input', applyFilters);
+    homesForm.addEventListener('change', applyFilters);
+    homesForm.addEventListener('submit', function (e) { e.preventDefault(); applyFilters(); });
+    homesForm.addEventListener('reset', function () { window.setTimeout(applyFilters); });
+    /* The sort menu sits outside the form element, so its events don't bubble to the form */
+    fields.sort.addEventListener('change', applyFilters);
+
+    var viewButtons = slice(document.querySelectorAll('[data-view]'));
+    viewButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        homesList.classList.toggle('is-list', btn.dataset.view === 'list');
+        viewButtons.forEach(function (other) { other.setAttribute('aria-pressed', String(other === btn)); });
+      });
+    });
+    applyFilters();
+  }
+
+  /* Journal search */
+  var postSearch = document.getElementById('post-search');
+  if (postSearch) {
+    var posts = slice(document.querySelectorAll('[data-post]'));
+    var postCount = document.getElementById('post-count');
+    var postEmpty = document.getElementById('post-empty');
+    var searchPosts = function () {
+      var q = postSearch.value.trim().toLowerCase();
+      var shown = posts.filter(function (post) {
+        var match = !q || post.dataset.search.indexOf(q) > -1;
+        post.hidden = !match;
+        return match;
+      }).length;
+      postCount.textContent = shown === 1 ? '1 post' : shown + ' posts';
+      postEmpty.hidden = shown > 0;
+    };
+    postSearch.addEventListener('input', searchPosts);
+    document.getElementById('post-search-form').addEventListener('submit', function (e) { e.preventDefault(); searchPosts(); });
+  }
+
   /* Valuation form */
   var form = document.getElementById('valuation-form');
   if (!form) return;
@@ -161,13 +263,6 @@
   var progress = Array.prototype.slice.call(document.querySelectorAll('.progress-step'));
   var confirm = document.getElementById('valuation-confirm');
   var current = 0;
-
-  var agents = {
-    'West Loop': 'Daniel Reyes', 'Printers Row': 'Daniel Reyes', 'The Loop': 'Daniel Reyes',
-    'Lakeview': 'Priya Nair', 'Gold Coast': 'Priya Nair', 'Old Town': 'Priya Nair',
-    'Streeterville': 'Marcus Bell', 'Lakeshore East': 'Marcus Bell', 'Bronzeville': 'Marcus Bell',
-    'Lincoln Park': 'Sofia Lindqvist', 'River North': 'Sofia Lindqvist', 'Logan Square': 'Sofia Lindqvist'
-  };
 
   function show(index, focus) {
     steps.forEach(function (step, i) { step.hidden = i !== index; });
@@ -229,7 +324,7 @@
 
     var name = form.elements.name.value.trim().split(' ')[0];
     var area = form.elements.neighborhood.value;
-    var agent = agents[area];
+    var agent = areaAgents[area];
 
     setTimeout(function () {
       document.getElementById('confirm-name').textContent = name;
