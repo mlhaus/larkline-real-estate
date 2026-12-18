@@ -24,6 +24,8 @@
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3.5h3l1.8 4.6-2.3 1.4a11 11 0 0 0 6 6l1.4-2.3 4.6 1.8v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4 5.5a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 10.5h6M9 13.5h4"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.75"/><path d="M16.5 7.5h.01"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M13.5 3.5v11.75a3.75 3.75 0 1 1-3.75-3.75M13.5 3.5c.3 3 2.4 5 5.5 5.25"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
@@ -69,7 +71,7 @@
         <p class="sub-title subtitle-on-light">Homes for sale</p>
         <h1 id="page-title" class="title-2 heading-on-light">Every home we sell</h1>
       </div>
-      <p class="body-l body-on-light">8 homes across Chicago. Each one belongs to an agent who has walked through it and knows the street.</p>
+      <p class="body-l body-on-light">8 homes for sale across Chicago, followed by the ones that recently sold or went under contract. Each one belongs to an agent who knows the street.</p>
     </div>
 
     <form id="homes-filter" class="filter-bar card pad-20 shadow-s rise-2" role="search" aria-label="Search and filter homes">
@@ -100,7 +102,7 @@
     </form>
 
     <div class="results-bar">
-      <p class="body-m strong heading-on-light" id="homes-count" aria-live="polite">8 homes for sale</p>
+      <p class="body-m strong heading-on-light" id="homes-count" aria-live="polite" tabindex="-1">12 homes</p>
       <div class="flex-row flex-wrap flex-align-center gap-16">
         <label class="body-s detail-on-light flex-row flex-align-center gap-8" for="sort">Sort by
           <select class="input input-compact" id="sort" name="sort" form="homes-filter">
@@ -261,7 +263,84 @@
           </div>
         </a>
       </li>
+
+      <!-- Under contract and sold homes always come last, whatever the sorting -->
+      <li class="home-item" data-rank="1" data-area="Gold Coast" data-type="Condo" data-beds="2" data-price="1150000" data-listed="2026-09-02" data-search="park view residence gold coast n state pkwy  e north ave condo priya nair under contract">
+        <a class="home-card card pad-12 flex-column gap-16 zoom-parent" href="property-single.html">
+          <div class="media-4x3 zoom-img">
+            <img class="cover-img" src="https://images.pexels.com/photos/7027764/pexels-photo-7027764.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy">
+            <span class="badge-4">Under contract</span>
+          </div>
+          <div class="home-card-body pad-lr-8 pad-tb-8 flex-column gap-8">
+            <p class="body-s detail-on-light">Gold Coast · N State Pkwy &amp; E North Ave</p>
+            <h2 class="title-5 heading-on-light">Park View Residence</h2>
+            <p class="home-desc body-m body-on-light">A quiet two-bedroom at the north end of the Gold Coast, across from Lincoln Park.</p>
+            <p class="body-s body-on-light">2 beds · 2 baths · 1,400 sq ft · Condo</p>
+            <div class="home-card-foot">
+              <p class="title-6 heading-on-light">$1,150,000</p>
+              <span class="flex-row flex-align-center gap-8 body-s detail-on-light"><img class="avatar" src="https://images.pexels.com/photos/27086761/pexels-photo-27086761.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">Priya Nair</span>
+            </div>
+          </div>
+        </a>
+      </li>
+      <li class="home-item" data-rank="1" data-area="Lakeshore East" data-type="Condo" data-beds="1" data-price="485000" data-listed="2026-08-21" data-search="lakeshore east high-rise lakeshore east n harbor dr  e randolph st condo marcus bell under contract">
+        <a class="home-card card pad-12 flex-column gap-16 zoom-parent" href="property-single.html">
+          <div class="media-4x3 zoom-img">
+            <img class="cover-img" src="https://images.pexels.com/photos/9551380/pexels-photo-9551380.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy">
+            <span class="badge-4">Under contract</span>
+          </div>
+          <div class="home-card-body pad-lr-8 pad-tb-8 flex-column gap-8">
+            <p class="body-s detail-on-light">Lakeshore East · N Harbor Dr &amp; E Randolph St</p>
+            <h2 class="title-5 heading-on-light">Lakeshore East High-Rise</h2>
+            <p class="home-desc body-m body-on-light">A one-bedroom with large windows, a short walk from Maggie Daley Park and the lakefront.</p>
+            <p class="body-s body-on-light">1 bed · 1 bath · 850 sq ft · Condo</p>
+            <div class="home-card-foot">
+              <p class="title-6 heading-on-light">$485,000</p>
+              <span class="flex-row flex-align-center gap-8 body-s detail-on-light"><img class="avatar" src="https://images.pexels.com/photos/7648230/pexels-photo-7648230.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">Marcus Bell</span>
+            </div>
+          </div>
+        </a>
+      </li>
+      <li class="home-item" data-rank="2" data-area="Printers Row" data-type="Loft" data-beds="2" data-price="795000" data-listed="2026-07-30" data-search="timber loft printers row s dearborn st  w polk st loft daniel reyes sold">
+        <a class="home-card card pad-12 flex-column gap-16 zoom-parent" href="property-single.html">
+          <div class="media-4x3 zoom-img">
+            <img class="cover-img" src="https://images.pexels.com/photos/7587819/pexels-photo-7587819.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy">
+            <span class="badge-3">Sold</span>
+          </div>
+          <div class="home-card-body pad-lr-8 pad-tb-8 flex-column gap-8">
+            <p class="body-s detail-on-light">Printers Row · S Dearborn St &amp; W Polk St</p>
+            <h2 class="title-5 heading-on-light">Timber Loft</h2>
+            <p class="home-desc body-m body-on-light">A wide loft with exposed brick, close to Dearborn Station at the end of the street.</p>
+            <p class="body-s body-on-light">2 beds · 2 baths · 1,900 sq ft · Loft</p>
+            <div class="home-card-foot">
+              <p class="title-6 heading-on-light">$795,000</p>
+              <span class="flex-row flex-align-center gap-8 body-s detail-on-light"><img class="avatar" src="https://images.pexels.com/photos/32086368/pexels-photo-32086368.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">Daniel Reyes</span>
+            </div>
+          </div>
+        </a>
+      </li>
+      <li class="home-item" data-rank="2" data-area="Old Town" data-type="Condo" data-beds="2" data-price="525000" data-listed="2026-07-08" data-search="old town condo old town n sedgwick st  w menomonee st condo priya nair sold">
+        <a class="home-card card pad-12 flex-column gap-16 zoom-parent" href="property-single.html">
+          <div class="media-4x3 zoom-img">
+            <img class="cover-img" src="https://images.pexels.com/photos/7214336/pexels-photo-7214336.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="" loading="lazy">
+            <span class="badge-3">Sold</span>
+          </div>
+          <div class="home-card-body pad-lr-8 pad-tb-8 flex-column gap-8">
+            <p class="body-s detail-on-light">Old Town · N Sedgwick St &amp; W Menomonee St</p>
+            <h2 class="title-5 heading-on-light">Old Town Condo</h2>
+            <p class="home-desc body-m body-on-light">A two-bedroom on a quiet lane, a few minutes from Wells Street and the park.</p>
+            <p class="body-s body-on-light">2 beds · 1 bath · 1,100 sq ft · Condo</p>
+            <div class="home-card-foot">
+              <p class="title-6 heading-on-light">$525,000</p>
+              <span class="flex-row flex-align-center gap-8 body-s detail-on-light"><img class="avatar" src="https://images.pexels.com/photos/27086761/pexels-photo-27086761.jpeg?auto=compress&amp;cs=tinysrgb&amp;fit=crop&amp;w=120&amp;h=120" alt="">Priya Nair</span>
+            </div>
+          </div>
+        </a>
+      </li>
     </ul>
+
+    <!-- main.js fills in the page buttons, 6 homes per page -->
+    <nav class="pagination" id="homes-pages" aria-label="Pages of homes" hidden></nav>
 
     <div class="card pad-40 flex-column flex-align-center gap-16 text-center" id="homes-empty" hidden>
       <h2 class="title-5 heading-on-light">No homes match right now</h2>
@@ -318,13 +397,17 @@
         <ul class="footer-links body-m body-on-dark">
           <li><a class="arrow-link" href="tel:+13125550100"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-phone"/></svg>312-555-0100</a></li>
           <li><a class="arrow-link" href="mailto:hello@larkline.example"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-mail"/></svg>hello@larkline.example</a></li>
-          <li><a class="arrow-link" href="valuation.html"><svg class="icon icon-accent-on-dark" aria-hidden="true"><use href="#i-home"/></svg>Free home valuation</a></li>
+        </ul>
+        <!-- Placeholder links. Replace with Larkline's own accounts before launch -->
+        <ul class="social-links list-plain">
+          <li><a class="round-btn-on-dark" href="https://www.instagram.com/" aria-label="Larkline on Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a class="round-btn-on-dark" href="https://www.tiktok.com/" aria-label="Larkline on TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom body-s detail-on-dark">
-      <p>© 2026 Larkline Real Estate. Sales only, no rentals. <a class="footer-legal" href="privacy.html">Privacy policy</a></p>
-      <p>Fictional company for a design exercise. People, listings and contact details are made up.</p>
+      <p>© 2026 Larkline Real Estate. Sales only, no rentals.</p>
+      <p><a class="footer-legal" href="privacy.html">Privacy policy</a></p>
     </div>
   </div>
 </footer>

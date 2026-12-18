@@ -1,6 +1,6 @@
 /* Larkline Real Estate · Prototype v1
    Small helpers: mobile menu, smart header, curtain footer, count-up numbers,
-   scroller arrows, homes filters, journal search and the three-step
+   rotating reviews, scroller arrows, homes filters and pages, journal search and the three-step
    valuation form. Nothing is sent anywhere in this prototype. */
 
 (function () {
@@ -153,6 +153,50 @@
     });
   }
 
+  /* Rotating reviews: a new one every 7 seconds. Rotation waits while the mouse
+     or the keyboard focus is on it, and stops for good with the pause button or
+     the arrows. It doesn't start by itself with reduced motion. */
+  var quotes = document.getElementById('quotes');
+  if (quotes) {
+    var QUOTE_TIME = 7000; /* ms */
+    var slides = slice(quotes.querySelectorAll('.quote-slide'));
+    var quotesTrack = document.getElementById('quotes-track');
+    var quotesCount = document.getElementById('quotes-count');
+    var quotesToggle = document.getElementById('quotes-toggle');
+    var quoteIndex = 0;
+    var quotesPlaying = false;
+
+    var showQuote = function (index) {
+      quoteIndex = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) { slide.classList.toggle('is-current', i === quoteIndex); });
+      quotesCount.textContent = (quoteIndex + 1) + ' of ' + slides.length;
+    };
+    var playQuotes = function (playing) {
+      quotesPlaying = playing;
+      quotesToggle.setAttribute('aria-label', playing ? 'Pause the rotating reviews' : 'Play the rotating reviews');
+      quotesToggle.querySelector('use').setAttribute('href', playing ? '#i-pause' : '#i-play');
+      /* Screen readers hear a new review only when the visitor asked for it */
+      quotesTrack.setAttribute('aria-live', playing ? 'off' : 'polite');
+    };
+
+    quotesToggle.addEventListener('click', function () { playQuotes(!quotesPlaying); });
+    quotes.querySelectorAll('[data-quote]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        playQuotes(false);
+        showQuote(quoteIndex + Number(btn.dataset.quote));
+      });
+    });
+
+    quotes.classList.add('is-rotating');
+    document.getElementById('quotes-bar').hidden = false;
+    showQuote(0);
+    playQuotes(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    window.setInterval(function () {
+      var busy = document.hidden || quotes.matches(':hover') || quotes.querySelector(':focus-visible');
+      if (quotesPlaying && !busy) showQuote(quoteIndex + 1);
+    }, QUOTE_TIME);
+  }
+
   /* Neighborhood scroller arrows */
   document.querySelectorAll('[data-scroll]').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -164,7 +208,7 @@
     });
   });
 
-  /* Homes archive: search, filters, sorting and grid or list view.
+  /* Homes archive: search, filters, sorting, pages and grid or list view.
      Filters can be set from the address, for example homes.html?area=Lincoln%20Park */
   var homesForm = document.getElementById('homes-filter');
   if (homesForm) {
@@ -175,38 +219,74 @@
     var homesEmptyText = document.getElementById('homes-empty-text');
     var fields = homesForm.elements;
     var filterNames = ['q', 'area', 'type', 'beds', 'price'];
+    var homesPages = document.getElementById('homes-pages');
+    var PER_PAGE = 6;
+    /* Homes for sale first (0), then under contract (1), then sold (2) */
+    var rank = function (item) { return Number(item.dataset.rank || 0); };
 
     var params = new URLSearchParams(window.location.search);
     filterNames.concat('sort').forEach(function (name) {
       if (params.has(name) && fields[name]) fields[name].value = params.get(name);
     });
 
-    var applyFilters = function () {
+    var pageButton = function (label, target, options) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'page-btn';
+      btn.textContent = label;
+      if (options.current) btn.setAttribute('aria-current', 'page');
+      if (options.name) btn.setAttribute('aria-label', options.name);
+      btn.disabled = Boolean(options.disabled);
+      btn.addEventListener('click', function () {
+        renderHomes(target);
+        /* Back to the top of the list, also for keyboard and screen reader users */
+        homesCount.focus({ preventScroll: true });
+        homesCount.scrollIntoView({ block: 'start' });
+      });
+      homesPages.appendChild(btn);
+    };
+
+    var renderHomes = function (page) {
       var q = fields.q.value.trim().toLowerCase();
       var area = fields.area.value;
-      var shown = homeItems.filter(function (item) {
-        var d = item.dataset;
-        var match = (!q || d.search.indexOf(q) > -1) &&
-          (!area || d.area === area) &&
-          (!fields.type.value || d.type === fields.type.value) &&
-          (!fields.beds.value || Number(d.beds) >= Number(fields.beds.value)) &&
-          (!fields.price.value || Number(d.price) <= Number(fields.price.value));
-        item.hidden = !match;
-        return match;
-      });
-
       var sort = fields.sort.value;
-      homeItems.slice().sort(function (a, b) {
+      homeItems.sort(function (a, b) {
+        if (rank(a) !== rank(b)) return rank(a) - rank(b);
         if (sort === 'price-asc') return a.dataset.price - b.dataset.price;
         if (sort === 'price-desc') return b.dataset.price - a.dataset.price;
         return a.dataset.listed < b.dataset.listed ? 1 : -1;
       }).forEach(function (item) { homesList.appendChild(item); });
 
-      homesCount.textContent = shown.length === 1 ? '1 home for sale' : shown.length + ' homes for sale';
+      var shown = homeItems.filter(function (item) {
+        var d = item.dataset;
+        return (!q || d.search.indexOf(q) > -1) &&
+          (!area || d.area === area) &&
+          (!fields.type.value || d.type === fields.type.value) &&
+          (!fields.beds.value || Number(d.beds) >= Number(fields.beds.value)) &&
+          (!fields.price.value || Number(d.price) <= Number(fields.price.value));
+      });
+
+      var pageCount = Math.max(1, Math.ceil(shown.length / PER_PAGE));
+      page = Math.min(Math.max(1, page || 1), pageCount);
+      var first = (page - 1) * PER_PAGE;
+      var visible = shown.slice(first, first + PER_PAGE);
+      homeItems.forEach(function (item) { item.hidden = visible.indexOf(item) === -1; });
+
+      homesPages.textContent = '';
+      homesPages.hidden = pageCount === 1;
+      if (pageCount > 1) {
+        pageButton('Previous', page - 1, { disabled: page === 1 });
+        for (var n = 1; n <= pageCount; n++) pageButton(String(n), n, { current: n === page, name: 'Page ' + n });
+        pageButton('Next', page + 1, { disabled: page === pageCount });
+      }
+
+      homesCount.textContent = pageCount > 1
+        ? 'Showing ' + (first + 1) + ' to ' + (first + visible.length) + ' of ' + shown.length + ' homes'
+        : shown.length === 1 ? '1 home' : shown.length + ' homes';
       homesEmpty.hidden = shown.length > 0;
       if (!shown.length) {
         homesEmptyText.textContent = area && areaAgents[area]
-          ? 'There are no homes for sale in ' + area + ' that match right now. ' + areaAgents[area] + ' covers ' + area + ' and often hears about homes before they are listed.'
+          ? 'There are no homes in ' + area + ' that match right now. ' + areaAgents[area] + ' covers ' + area + ' and often hears about homes before they are listed.'
           : 'Try fewer filters, or ask the agent for your neighborhood about homes coming up soon.';
       }
 
@@ -214,9 +294,12 @@
       var out = new URLSearchParams();
       filterNames.forEach(function (name) { if (fields[name].value) out.set(name, fields[name].value); });
       if (sort !== 'newest') out.set('sort', sort);
+      if (page > 1) out.set('page', page);
       var query = out.toString();
       window.history.replaceState(null, '', query ? '?' + query : window.location.pathname);
     };
+    /* A changed filter or sort order always starts again on page 1 */
+    var applyFilters = function () { renderHomes(1); };
 
     homesForm.addEventListener('input', applyFilters);
     homesForm.addEventListener('change', applyFilters);
@@ -232,7 +315,7 @@
         viewButtons.forEach(function (other) { other.setAttribute('aria-pressed', String(other === btn)); });
       });
     });
-    applyFilters();
+    renderHomes(parseInt(params.get('page'), 10));
   }
 
   /* Journal search */

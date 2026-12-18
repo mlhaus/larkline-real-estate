@@ -19,7 +19,7 @@ Approved plan for Prototype v1. Client: Larkline Real Estate, a small sales-only
 | Page | File | Type | Status |
 |---|---|---|---|
 | Home | index.html | Page | Built |
-| Homes for sale | homes.html | Archive with search, filters, sorting and grid or list view | Built |
+| Homes for sale | homes.html | Archive with search, filters, sorting, grid or list view and 6 homes per page. Under contract and sold homes come last | Built |
 | Property | property-single.html | Template (filled with Lincoln Park Townhome) | Built |
 | Neighborhoods | neighborhoods.html | Archive of the 12 neighborhoods, each linking to its filtered homes | Built |
 | Our agents | agents.html | Archive of the 4 agents | Built |
@@ -43,14 +43,14 @@ Approved plan for Prototype v1. Client: Larkline Real Estate, a small sales-only
 1. **Header:** logo, Homes for sale, Neighborhoods, Our agents, Journal, and one "Get a free valuation" button. On mobile the button sits inside the menu.
 2. **Hero:** headline "Sell your home with an elite agent", one valuation button, a quiet link for buyers, and a wide street-level Chicago photo with the four agents' faces.
 3. **How we work:** one statement and three true numbers: 9 years, 12 neighborhoods, 1 agent per client.
-4. **Selling with us:** three valuation steps, a client review placeholder and recently sold or under-contract homes, next to the valuation button.
+4. **Selling with us:** three valuation steps, four rotating client review placeholders and the valuation button.
 5. **Homes for sale:** four listing cards that stack as you scroll, each with price, facts and the agent's face.
 6. **Neighborhoods:** street photos you can scroll sideways, each naming the agent who covers it.
 7. **Our agents:** four cards with neighborhoods and direct Call and WhatsApp buttons. Dana is not listed.
 8. **Our office:** the office photo with Claire's story of why she started Larkline.
 9. **Journal:** the three article titles.
 10. **Valuation form:** three steps (home, details, contact) with a confirmation that names the agent for the chosen neighborhood.
-11. **Footer:** office on West Randolph Street, phone, email, hours and links.
+11. **Footer:** office on West Randolph Street, phone, email, hours, links, and Instagram and TikTok icons.
 
 ### Property template
 
@@ -72,7 +72,8 @@ Approved plan for Prototype v1. Client: Larkline Real Estate, a small sales-only
 
 - All photos except the office photo are free Pexels images, linked from Pexels. Neighborhood photos are Chicago streets but not necessarily in the named neighborhood.
 - Agent and Claire portraits are stock photos.
-- The client review in "Selling with us" and Sofia's quote on the property page are example copy.
+- The Instagram and TikTok links in the footer are placeholders. Add Larkline's own accounts.
+- The four client reviews in "Selling with us" and Sofia's quote on the property page are example copy.
 - Listing descriptions are short placeholders written from the brief's facts.
 - Claire's family and pets, the agent bios, the journal posts and the privacy policy are fictional example copy. Have the privacy policy reviewed and confirm the analytics tool before launch.
 - The office photo still shows a New York street outside the windows.

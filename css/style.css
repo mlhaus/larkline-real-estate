@@ -91,8 +91,6 @@
   --hero-height: clamp(22rem, 62vh, 40rem);
   --gallery-height: clamp(22rem, 52vw, 38rem);
   --note-width: 24rem;
-  --thumb-size: 5.5rem;
-  --thumb-size-s: 4rem;
   --journal-label: 11rem;
   --agent-photo: 6rem;
   --list-photo: 20rem;
@@ -347,9 +345,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .badge-1 { background-color: var(--primary-transparent-1); color: var(--primary-brand-2); }
 /* badge-2: on top of photos */
 .badge-2 { background-color: var(--primary-light-1); color: var(--primary-dark-1); }
-/* badge-3: sold, on light backgrounds */
+/* badge-3: sold */
 .badge-3 { background-color: var(--primary-dark-1); color: var(--primary-light-1); }
-/* badge-4: on dark backgrounds */
+/* badge-4: under contract */
 .badge-4 { background-color: var(--primary-brand-1); color: var(--primary-dark-1); }
 
 /* ---------- 4. Project classes ---------- */
@@ -479,8 +477,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   padding-top: var(--size-24);
   border-top: var(--line-width) solid var(--primary-light-3);
 }
-.stat-number { font-family: var(--heading-font); color: var(--primary-dark-1); }
-.stat-unit { color: var(--primary-brand-2); }
+.stat-number { font-family: var(--heading-font); color: var(--primary-dark-1); white-space: nowrap; }
 /* Counted up by main.js. Equal-width digits keep the line from jumping while it counts. */
 .count-up { font-variant-numeric: tabular-nums; }
 
@@ -489,7 +486,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: grid;
   grid-template-columns: 1.1fr 1fr;
   gap: var(--size-80);
-  align-items: start;
+  align-items: stretch;
 }
 .steps { list-style: none; counter-reset: step; }
 .step {
@@ -515,19 +512,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background-color: var(--primary-dark-2);
 }
 .quote-mark { font-family: var(--heading-font); color: var(--primary-brand-1); line-height: 0.6; }
-.sold-list { list-style: none; }
-.sold-row {
-  display: grid;
-  grid-template-columns: var(--thumb-size) 1fr auto;
-  align-items: center;
-  gap: var(--size-16);
-  padding: var(--size-12);
-  border-radius: var(--radius-m);
-  background-color: var(--primary-dark-2);
-  transition: background-color var(--speed) var(--ease), transform var(--speed) var(--ease);
+
+/* Rotating reviews. main.js adds .is-rotating, which lays the reviews on top of
+   each other so the height never jumps. Without it they show as a plain list. */
+.quotes { height: 100%; }
+.quotes :focus-visible { outline-color: var(--primary-brand-1); }
+.quotes-track { display: grid; gap: var(--size-20); flex-grow: 1; }
+.quote-slide > .quote { height: 100%; }
+.is-rotating .quote-slide {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--speed-slow) var(--ease), visibility var(--speed-slow);
 }
-.sold-row:hover { background-color: var(--primary-dark-3); transform: translateX(var(--size-4)); }
-.sold-thumb { aspect-ratio: 1; border-radius: var(--radius-s); overflow: hidden; }
+.is-rotating .quote-slide.is-current { visibility: visible; opacity: 1; }
+.quotes-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--size-16); }
 
 /* Homes for sale: stacked cards */
 .listing-stack { display: flex; flex-direction: column; gap: var(--size-24); }
@@ -596,19 +595,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
   background-image: linear-gradient(to top, var(--overlay-dark), var(--overlay-clear));
 }
 .scroller-controls { display: flex; gap: var(--size-8); }
-.round-btn {
+.round-btn, .round-btn-on-dark {
   display: grid;
   place-items: center;
   width: var(--size-48);
   height: var(--size-48);
-  color: var(--primary-dark-1);
   background-color: transparent;
   border: var(--line-width) solid var(--primary-dark-3);
   border-radius: 9999px;
   cursor: pointer;
   transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease);
 }
+.round-btn { color: var(--primary-dark-1); }
 .round-btn:hover { background-color: var(--primary-dark-1); color: var(--primary-light-1); }
+.round-btn-on-dark { color: var(--primary-light-1); }
+.round-btn-on-dark:hover { background-color: var(--primary-light-1); color: var(--primary-dark-1); }
 
 /* Team */
 .section-head {
@@ -739,7 +740,8 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .footer-links { list-style: none; display: flex; flex-direction: column; gap: var(--size-8); }
 .footer-links a { text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; }
-.footer-legal { text-decoration: underline; text-underline-offset: 0.2em; margin-left: var(--size-8); }
+.social-links { display: flex; gap: var(--size-8); }
+.footer-legal { text-decoration: underline; text-underline-offset: 0.2em; }
 .footer-legal:hover { color: var(--primary-light-1); }
 .footer-bottom {
   display: flex;
@@ -793,7 +795,7 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--size-24); }
 .home-card { text-decoration: none; transition: transform var(--speed) var(--ease), box-shadow var(--speed) var(--ease); }
 .home-card:hover { transform: translateY(calc(var(--size-4) * -1)); box-shadow: var(--shadow-m); }
-.home-card .badge-2 { position: absolute; top: var(--size-12); left: var(--size-12); }
+.home-card .badge-2, .home-card .badge-3, .home-card .badge-4 { position: absolute; top: var(--size-12); left: var(--size-12); }
 .more-card { height: 100%; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; transition: background-color var(--speed) var(--ease); }
 .more-card:hover { background-color: var(--primary-dark-2); }
 
@@ -878,6 +880,24 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 .homes-results.is-list .home-card { display: grid; grid-template-columns: var(--list-photo) 1fr; align-items: stretch; gap: var(--size-24); }
 .homes-results.is-list .home-desc { display: block; }
 
+/* Pages of homes */
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--size-8); }
+.page-btn {
+  min-width: var(--size-48);
+  min-height: var(--size-48);
+  padding: var(--size-8) var(--size-16);
+  font-weight: var(--strong-weight);
+  color: var(--primary-dark-1);
+  background-color: transparent;
+  border: var(--line-width) solid var(--primary-light-3);
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: background-color var(--speed) var(--ease), color var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+.page-btn:hover { border-color: var(--primary-dark-1); }
+.page-btn[aria-current="page"] { color: var(--primary-light-1); background-color: var(--primary-dark-1); border-color: var(--primary-dark-1); }
+.page-btn[disabled] { opacity: 0.4; cursor: default; border-color: var(--primary-light-3); }
+
 /* Neighborhoods archive and agents */
 .hood-grid { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--size-24); row-gap: var(--size-48); }
 .hood-link { margin-top: auto; text-decoration: none; }
@@ -897,7 +917,7 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   padding: var(--size-32) var(--size-0);
   border-top: var(--line-width) solid var(--primary-light-3);
 }
-.post-link:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.title-link:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 
 /* Article and long text */
 .media-16x9 { aspect-ratio: 16 / 9; border-radius: var(--radius-l); overflow: hidden; }
@@ -947,9 +967,13 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 }
 
 /* ---------- Responsive ---------- */
+/* Four agent cards need room for two buttons side by side */
+@media (max-width: 1240px) {
+  .agents-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* The five-link menu needs about 1080px, so the menu button takes over below 1100px */
 @media (max-width: 1100px) {
-  .agents-grid { grid-template-columns: repeat(2, 1fr); }
   .menu-toggle { display: inline-flex; }
   .main-nav {
     position: absolute;
@@ -1013,8 +1037,6 @@ button[disabled] { opacity: 0.6; cursor: progress; }
 
 @media (max-width: 640px) {
   .stats-grid { grid-template-columns: 1fr; }
-  .stat { flex-direction: row; align-items: baseline; gap: var(--size-16); padding-top: var(--size-16); padding-bottom: var(--size-16); }
-  .stat-number { min-width: var(--size-80); }
   .team-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: -5.5%; padding-right: 5%; }
   .team-grid::-webkit-scrollbar { display: none; }
   .team-grid > * { flex: 0 0 72%; scroll-snap-align: start; }
@@ -1035,7 +1057,4 @@ button[disabled] { opacity: 0.6; cursor: progress; }
   .homes-results.is-list .home-card { grid-template-columns: 1fr; gap: var(--size-16); }
   .filter-bar { grid-template-columns: 1fr 1fr; }
   .cta-band { padding: var(--size-32) var(--size-24); }
-  .author-box { grid-template-columns: 1fr; }
-  .sold-row { grid-template-columns: var(--thumb-size-s) 1fr; }
-  .sold-row .badge-2, .sold-row .badge-4 { grid-column: 2; justify-self: start; }
 }
